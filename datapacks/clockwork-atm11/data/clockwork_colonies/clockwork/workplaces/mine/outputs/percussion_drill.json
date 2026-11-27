@@ -1,0 +1,60 @@
+{
+  "machine": "clockwork_colonies:percussion_drill",
+  "outputs": [
+    {
+      "item": "minecraft:redstone",
+      "weight": 4,
+      "requires_tool_for": "minecraft:redstone_ore"
+    },
+    {
+      "item": "minecraft:lapis_lazuli",
+      "weight": 3,
+      "requires_tool_for": "minecraft:lapis_ore"
+    },
+    {
+      "item": "minecraft:amethyst_shard",
+      "weight": 2,
+      "requires_tool_for": "minecraft:amethyst_cluster"
+    },
+    {
+      "item": "alltheores:cinnabar",
+      "weight": 2,
+      "requires_tool_for": "alltheores:cinnabar_ore"
+    },
+    {
+      "item": "alltheores:fluorite",
+      "weight": 2,
+      "requires_tool_for": "alltheores:fluorite_ore"
+    },
+    {
+      "item": "alltheores:salt_dust",
+      "weight": 2,
+      "requires_tool_for": "alltheores:salt_ore"
+    },
+    {
+      "item": "alltheores:sulfur_dust",
+      "weight": 2,
+      "requires_tool_for": "alltheores:sulfur_ore"
+    },
+    {
+      "item": "arsmagicalegacy:vinteum_dust",
+      "weight": 2,
+      "requires_tool_for": "arsmagicalegacy:vinteum_ore"
+    },
+    {
+      "item": "arsmagicalegacy:chimerite",
+      "weight": 1,
+      "requires_tool_for": "arsmagicalegacy:chimerite_ore"
+    },
+    {
+      "item": "arsmagicalegacy:topaz",
+      "weight": 1,
+      "requires_tool_for": "arsmagicalegacy:topaz_ore"
+    },
+    {
+      "item": "arsmagicalegacy:moonstone",
+      "weight": 1,
+      "requires_tool_for": "arsmagicalegacy:moonstone_ore"
+    }
+  ]
+}

@@ -2,6 +2,16 @@
   "machine": "clockwork_colonies:rotary_borer",
   "outputs": [
     {
+      "item": "minecraft:raw_iron",
+      "weight": 4,
+      "requires_tool_for": "minecraft:iron_ore"
+    },
+    {
+      "item": "minecraft:raw_gold",
+      "weight": 2,
+      "requires_tool_for": "minecraft:gold_ore"
+    },
+    {
       "item": "alltheores:raw_aluminum",
       "weight": 2,
       "requires_tool_for": "alltheores:aluminum_ore"
@@ -35,12 +45,6 @@
       "item": "alltheores:raw_zinc",
       "weight": 2,
       "requires_tool_for": "alltheores:zinc_ore"
-    }
-  ],
-  "neoforge:conditions": [
-    {
-      "type": "neoforge:mod_loaded",
-      "modid": "alltheores"
     }
   ]
 }
