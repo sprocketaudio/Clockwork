@@ -1,0 +1,15 @@
+{
+  "input": "croptopia:cantaloupe_seed",
+  "plant": "croptopia:cantaloupe_crop",
+  "outputs": [
+    {
+      "item": "croptopia:cantaloupe"
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "croptopia"
+    }
+  ]
+}

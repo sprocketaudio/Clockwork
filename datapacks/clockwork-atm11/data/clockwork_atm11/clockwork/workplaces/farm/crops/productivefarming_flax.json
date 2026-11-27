@@ -1,0 +1,15 @@
+{
+  "input": "productivefarming:flax_seeds",
+  "plant": "productivefarming:flax",
+  "outputs": [
+    {
+      "item": "productivefarming:flax"
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "productivefarming"
+    }
+  ]
+}

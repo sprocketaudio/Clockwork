@@ -1,0 +1,13 @@
+{
+  "entity": "minecraft:cow",
+  "outputs": [
+    {
+      "item": "minecraft:beef",
+      "weight": 5
+    },
+    {
+      "item": "minecraft:leather",
+      "weight": 3
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "input": "productivefarming:leek_seeds",
+  "plant": "productivefarming:leek",
+  "outputs": [
+    {
+      "item": "productivefarming:leek"
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "productivefarming"
+    }
+  ]
+}

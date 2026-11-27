@@ -1,0 +1,13 @@
+{
+  "input": "minecraft:dead_bush",
+  "plant": "minecraft:dead_bush",
+  "tree": {
+    "log": "minecraft:stripped_warped_stem",
+    "leaves": "minecraft:warped_wart_block"
+  },
+  "outputs": [
+    {
+      "item": "minecraft:warped_stem"
+    }
+  ]
+}

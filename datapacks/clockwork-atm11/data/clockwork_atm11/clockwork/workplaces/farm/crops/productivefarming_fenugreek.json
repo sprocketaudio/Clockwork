@@ -1,0 +1,15 @@
+{
+  "input": "productivefarming:fenugreek_seeds",
+  "plant": "productivefarming:fenugreek",
+  "outputs": [
+    {
+      "item": "productivefarming:fenugreek"
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "productivefarming"
+    }
+  ]
+}

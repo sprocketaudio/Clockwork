@@ -1,0 +1,14 @@
+{
+  "entity": "livingthings:raccoon",
+  "outputs": [
+    {
+      "item": "minecraft:leather"
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "livingthings"
+    }
+  ]
+}

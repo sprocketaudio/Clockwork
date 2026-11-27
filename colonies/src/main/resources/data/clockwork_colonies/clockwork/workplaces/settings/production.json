@@ -1,0 +1,6 @@
+{
+  "tnt": {"active_ticks": 1200, "speed_percent": 100},
+  "bone_meal": {"active_ticks": 600, "speed_percent": 100},
+  "animal_feed": {"active_ticks": 600, "speed_percent": 50},
+  "blaze_powder": {"speed_percent": 25}
+}

@@ -1,0 +1,24 @@
+{
+  "parent": "clockwork_colonies:running_on_fumes",
+  "display": {
+    "icon": {
+      "id": "minecraft:campfire"
+    },
+    "title": {
+      "translate": "advancements.clockwork_colonies.industrial_accident.title"
+    },
+    "description": {
+      "translate": "advancements.clockwork_colonies.industrial_accident.description"
+    },
+    "frame": "goal",
+    "hidden": true
+  },
+  "criteria": {
+    "event": {
+      "trigger": "clockwork_core:colony_event",
+      "conditions": {
+        "event": "clockwork_core:industrial_accident"
+      }
+    }
+  }
+}

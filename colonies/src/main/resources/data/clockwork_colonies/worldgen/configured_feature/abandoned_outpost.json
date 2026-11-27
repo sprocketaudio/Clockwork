@@ -1,0 +1,27 @@
+{
+  "type": "clockwork_colonies:miniature_settlement",
+  "config": {
+    "variant": "abandoned_outpost",
+    "active": false,
+    "buildings": {
+      "min_inclusive": 1,
+      "max_inclusive": 2
+    },
+    "residents": {
+      "min_inclusive": 0,
+      "max_inclusive": 1
+    },
+    "hall_chance": 0.12,
+    "max_hall_level": 1,
+    "pool": [
+      "mine",
+      "quarry",
+      "farm",
+      "lumberyard",
+      "warehouse",
+      "repair_station",
+      "forge",
+      "husbandry"
+    ]
+  }
+}

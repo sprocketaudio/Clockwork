@@ -1,0 +1,15 @@
+{
+  "input": "croptopia:tomato_seed",
+  "plant": "croptopia:tomato_crop",
+  "outputs": [
+    {
+      "item": "croptopia:tomato"
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "croptopia"
+    }
+  ]
+}

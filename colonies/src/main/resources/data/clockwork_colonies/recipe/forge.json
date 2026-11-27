@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "TFT",
+    "CGC",
+    "TBT"
+  ],
+  "key": {
+    "T": "minecraft:polished_tuff",
+    "F": "minecraft:blast_furnace",
+    "C": "minecraft:copper_block",
+    "G": "clockwork_colonies:gear_assembly",
+    "B": "minecraft:blaze_rod"
+  },
+  "result": {
+    "id": "clockwork_colonies:forge"
+  }
+}

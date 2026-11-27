@@ -1,0 +1,15 @@
+{
+  "input": "productivefarming:chives_seeds",
+  "plant": "productivefarming:chives",
+  "outputs": [
+    {
+      "item": "productivefarming:chives"
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "productivefarming"
+    }
+  ]
+}

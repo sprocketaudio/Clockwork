@@ -1,0 +1,15 @@
+{
+  "input": "productivefarming:parsley_seeds",
+  "plant": "productivefarming:parsley",
+  "outputs": [
+    {
+      "item": "productivefarming:parsley"
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "productivefarming"
+    }
+  ]
+}

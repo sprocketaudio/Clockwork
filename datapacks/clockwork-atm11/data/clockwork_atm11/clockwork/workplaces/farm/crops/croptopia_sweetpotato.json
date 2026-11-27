@@ -1,0 +1,15 @@
+{
+  "input": "croptopia:sweetpotato_seed",
+  "plant": "croptopia:sweetpotato_crop",
+  "outputs": [
+    {
+      "item": "croptopia:sweetpotato"
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "croptopia"
+    }
+  ]
+}

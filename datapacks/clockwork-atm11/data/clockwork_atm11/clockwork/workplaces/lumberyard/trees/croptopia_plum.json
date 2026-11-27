@@ -1,0 +1,22 @@
+{
+  "input": "croptopia:plum_sapling",
+  "tree": {
+    "log": "minecraft:oak_log",
+    "leaves": "minecraft:oak_leaves"
+  },
+  "outputs": [
+    {
+      "item": "croptopia:plum",
+      "weight": 4
+    },
+    {
+      "item": "croptopia:plum_sapling"
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "croptopia"
+    }
+  ]
+}

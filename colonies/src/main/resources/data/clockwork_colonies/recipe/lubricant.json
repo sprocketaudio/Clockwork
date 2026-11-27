@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:honeycomb",
+    "minecraft:magma_cream"
+  ],
+  "result": {
+    "id": "clockwork_colonies:lubricant"
+  }
+}

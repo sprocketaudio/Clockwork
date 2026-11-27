@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "CCC",
+    "CPC",
+    "TTT"
+  ],
+  "key": {
+    "C": "minecraft:copper_block",
+    "P": "minecraft:iron_pickaxe",
+    "T": "minecraft:polished_tuff"
+  },
+  "result": {
+    "id": "clockwork_colonies:mine"
+  }
+}

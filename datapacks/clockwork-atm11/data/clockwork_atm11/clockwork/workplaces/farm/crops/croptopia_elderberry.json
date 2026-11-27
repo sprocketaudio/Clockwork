@@ -1,0 +1,15 @@
+{
+  "input": "croptopia:elderberry_seed",
+  "plant": "croptopia:elderberry_crop",
+  "outputs": [
+    {
+      "item": "croptopia:elderberry"
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "croptopia"
+    }
+  ]
+}

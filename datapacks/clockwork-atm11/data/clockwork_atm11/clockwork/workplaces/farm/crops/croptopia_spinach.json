@@ -1,0 +1,15 @@
+{
+  "input": "croptopia:spinach_seed",
+  "plant": "croptopia:spinach_crop",
+  "outputs": [
+    {
+      "item": "croptopia:spinach"
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "croptopia"
+    }
+  ]
+}

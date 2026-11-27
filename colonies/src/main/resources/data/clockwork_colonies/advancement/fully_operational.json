@@ -1,0 +1,23 @@
+{
+  "parent": "clockwork_colonies:industrial_revolution",
+  "display": {
+    "icon": {
+      "id": "clockwork_colonies:warehouse"
+    },
+    "title": {
+      "translate": "advancements.clockwork_colonies.fully_operational.title"
+    },
+    "description": {
+      "translate": "advancements.clockwork_colonies.fully_operational.description"
+    },
+    "frame": "goal"
+  },
+  "criteria": {
+    "event": {
+      "trigger": "clockwork_core:colony_event",
+      "conditions": {
+        "event": "clockwork_colonies:fully_operational"
+      }
+    }
+  }
+}

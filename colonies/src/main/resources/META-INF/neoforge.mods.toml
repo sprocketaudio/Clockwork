@@ -1,0 +1,30 @@
+modLoader = "javafml"
+loaderVersion = "[11,)"
+license = "All Rights Reserved"
+
+[[mods]]
+modId = "clockwork_colonies"
+version = "${clockworkVersion}"
+displayName = "Clockwork Colonies"
+description = "The settlement gameplay extension for Clockwork Core."
+
+[[dependencies.clockwork_colonies]]
+modId = "neoforge"
+type = "required"
+versionRange = "[${neoForgeVersion},)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.clockwork_colonies]]
+modId = "minecraft"
+type = "required"
+versionRange = "[${minecraftVersion}]"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.clockwork_colonies]]
+modId = "clockwork_core"
+type = "required"
+versionRange = "[${clockworkVersion}]"
+ordering = "AFTER"
+side = "BOTH"

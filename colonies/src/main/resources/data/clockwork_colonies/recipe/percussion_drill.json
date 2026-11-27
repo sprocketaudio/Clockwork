@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " A ",
+    "HPB",
+    " G "
+  ],
+  "key": {
+    "A": "minecraft:anvil",
+    "H": "clockwork_colonies:reinforced_housing",
+    "P": "clockwork_colonies:mechanical_piston",
+    "B": "minecraft:blaze_rod",
+    "G": "clockwork_colonies:gear_assembly"
+  },
+  "result": {
+    "id": "clockwork_colonies:percussion_drill"
+  }
+}

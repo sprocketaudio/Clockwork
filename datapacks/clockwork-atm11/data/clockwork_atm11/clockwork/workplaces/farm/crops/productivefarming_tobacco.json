@@ -1,0 +1,15 @@
+{
+  "input": "productivefarming:tobacco_seeds",
+  "plant": "productivefarming:tobacco",
+  "outputs": [
+    {
+      "item": "productivefarming:tobacco"
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "productivefarming"
+    }
+  ]
+}

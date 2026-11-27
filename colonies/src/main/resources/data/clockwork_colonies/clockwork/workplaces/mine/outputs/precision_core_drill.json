@@ -1,0 +1,15 @@
+{
+  "machine": "clockwork_colonies:precision_core_drill",
+  "outputs": [
+    {
+      "item": "minecraft:diamond",
+      "weight": 1,
+      "requires_tool_for": "minecraft:diamond_ore"
+    },
+    {
+      "item": "minecraft:emerald",
+      "weight": 1,
+      "requires_tool_for": "minecraft:emerald_ore"
+    }
+  ]
+}

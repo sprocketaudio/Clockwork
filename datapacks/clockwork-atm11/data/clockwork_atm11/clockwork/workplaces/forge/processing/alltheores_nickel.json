@@ -1,0 +1,10 @@
+{
+  "input": "alltheores:raw_nickel",
+  "recipe": "alltheores:smelting/nickel/raw_from_smelting",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "alltheores"
+    }
+  ]
+}

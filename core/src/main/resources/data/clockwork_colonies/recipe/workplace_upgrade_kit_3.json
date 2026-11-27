@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "IGI",
+    "SHS",
+    "IGI"
+  ],
+  "key": {
+    "I": "minecraft:iron_block",
+    "G": "clockwork_colonies:gear_assembly",
+    "H": "clockwork_colonies:reinforced_housing",
+    "S": "clockwork_colonies:drive_shaft"
+  },
+  "result": {
+    "id": "clockwork_colonies:workplace_upgrade_kit_3"
+  }
+}

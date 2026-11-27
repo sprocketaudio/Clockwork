@@ -1,0 +1,17 @@
+{
+  "entity": "twilightforest:deer",
+  "outputs": [
+    {
+      "item": "twilightforest:raw_venison"
+    },
+    {
+      "item": "minecraft:leather"
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "twilightforest"
+    }
+  ]
+}

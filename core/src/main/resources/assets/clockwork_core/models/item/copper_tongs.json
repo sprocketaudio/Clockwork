@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/handheld",
+  "textures": {
+    "layer0": "clockwork_core:item/copper_tongs"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "input": "productivetrees:douglas_fir_sapling",
+  "tree": {
+    "log": "productivetrees:douglas_fir_log",
+    "leaves": "productivetrees:douglas_fir_leaves"
+  },
+  "outputs": [
+    {
+      "item": "productivetrees:douglas_fir_log",
+      "weight": 4
+    },
+    {
+      "item": "productivetrees:douglas_fir_sapling"
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "productivetrees"
+    }
+  ]
+}

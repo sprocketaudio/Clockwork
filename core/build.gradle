@@ -1,0 +1,147 @@
+sourceSets {
+    gameTest
+}
+
+configurations {
+    colonyAcceptanceMods {
+        canBeConsumed = false
+        transitive = false
+    }
+    gameTestCompileOnly.extendsFrom colonyAcceptanceMods
+    gameTestExtension {
+        canBeConsumed = false
+        transitive = false
+    }
+}
+
+repositories {
+    maven {
+        url = 'https://maven.ftb.dev/releases'
+        content { includeGroup 'dev.ftb.mods' }
+    }
+    maven {
+        url = 'https://cursemaven.com'
+        content {
+            includeModule 'curse.maven', 'jade-324717'
+            includeModule 'curse.maven', 'jei-238222'
+        }
+    }
+}
+
+dependencies {
+    colonyAcceptanceMods('dev.ftb.mods:ftb-teams-neoforge:26.1.2.5') { transitive = false }
+    colonyAcceptanceMods('dev.ftb.mods:ftb-library-neoforge:26.1.2.11') { transitive = false }
+    gameTestExtension project(':colonies')
+    gameTestCompileOnly sourceSets.main.output
+    gameTestCompileOnly project(':colonies')
+    compileOnly('dev.ftb.mods:ftb-teams-neoforge:26.1.2.5') { transitive = false }
+    compileOnly('dev.ftb.mods:ftb-chunks-neoforge:26.1.2.9') { transitive = false }
+    compileOnly('curse.maven:jade-324717:9156414') { transitive = false }
+    compileOnly('curse.maven:jei-238222:9729315') { transitive = false }
+}
+
+def gameTestDirectory = layout.buildDirectory.dir('game-test')
+def compactTerritoryDirectory = layout.buildDirectory.dir('compact-territory-test')
+def prepareGameTestMods = tasks.register('prepareGameTestMods', Sync) {
+    from tasks.named('jar')
+    from configurations.gameTestExtension
+    into gameTestDirectory.map { it.dir('mods') }
+}
+
+def prepareCompactTestMods = tasks.register('prepareCompactTerritoryTestMods', Sync) {
+    from tasks.named('jar'), configurations.gameTestExtension
+    into compactTerritoryDirectory.map { it.dir('mods') }
+}
+
+def balanceTestDirectory = providers.gradleProperty('clockworkBalanceTestDirectory')
+        .map { file(it) }.orElse(layout.buildDirectory.dir('balance-tests').map { it.asFile })
+def prepareCoreOnlyTestMods = tasks.register('prepareCoreOnlyTestMods', Sync) {
+    from tasks.named('jar')
+    into balanceTestDirectory.map { new File(it, 'core-only/mods') }
+}
+def prepareBoostBoundaryTestMods = tasks.register('prepareBoostBoundaryTestMods', Sync) {
+    from tasks.named('jar'), configurations.gameTestExtension
+    into balanceTestDirectory.map { new File(it, 'boundary/mods') }
+    doLast {
+        def config = new File(balanceTestDirectory.get(), 'boundary/config')
+        config.mkdirs()
+        new File(config, 'clockwork-town-hall-server.toml').text = 'territory = [32, 48, 64]\n'
+    }
+}
+
+def acceptanceDirectory = layout.buildDirectory.dir('colony-acceptance')
+def prepareAcceptance = tasks.register('prepareColonyAcceptanceMods', Sync) {
+    from tasks.named('jar'), configurations.gameTestExtension, configurations.colonyAcceptanceMods
+    into acceptanceDirectory.map { it.dir('mods') }
+}
+
+// The logistics fixtures use their original wide plots. The compact territory run uses gameplay defaults.
+def prepareWideTestTerritory = tasks.register('prepareWideTestTerritory') {
+    doLast {
+        for (directory in [gameTestDirectory, acceptanceDirectory]) {
+            def config = directory.get().file('config/clockwork-town-hall-server.toml').asFile
+            config.parentFile.mkdirs()
+            config.text = 'territory = [32, 48, 64]\n'
+        }
+    }
+}
+prepareGameTestMods.configure { dependsOn prepareWideTestTerritory }
+prepareAcceptance.configure { dependsOn prepareWideTestTerritory }
+
+neoForge {
+    addModdingDependenciesTo sourceSets.gameTest
+
+    mods {
+        clockwork_core {
+            sourceSet sourceSets.main
+        }
+        clockwork_tests {
+            sourceSet sourceSets.gameTest
+        }
+    }
+
+    runs {
+        partyAwardAcceptance {
+            type = 'gameTestServer'
+            gameDirectory = acceptanceDirectory.get().asFile
+            systemProperty 'clockwork.partyAwards', 'true'
+            loadedMods = [mods.clockwork_tests]
+            taskBefore prepareAcceptance
+        }
+        colonyAcceptance {
+            type = 'gameTestServer'
+            gameDirectory = acceptanceDirectory.get().asFile
+            systemProperty 'clockwork.colonyAcceptance', 'true'
+            loadedMods = [mods.clockwork_tests]
+            taskBefore prepareAcceptance
+        }
+        coreOnlyRecipes {
+            type = 'gameTestServer'
+            gameDirectory = new File(balanceTestDirectory.get(), 'core-only')
+            loadedMods = [mods.clockwork_tests]
+            taskBefore prepareCoreOnlyTestMods
+        }
+        boostBoundaryTest {
+            type = 'gameTestServer'
+            gameDirectory = new File(balanceTestDirectory.get(), 'boundary')
+            systemProperty 'clockwork.boostBoundary', 'true'
+            programArgument '--packs'
+            programArgument file('src/gameTest/packs').absolutePath
+            loadedMods = [mods.clockwork_tests]
+            taskBefore prepareBoostBoundaryTestMods
+        }
+        compactTerritoryTest {
+            type = 'gameTestServer'
+            gameDirectory = compactTerritoryDirectory.get().asFile
+            systemProperty 'clockwork.compactTerritory', 'true'
+            loadedMods = [mods.clockwork_tests]
+            taskBefore prepareCompactTestMods
+        }
+        gameTestServer {
+            type = 'gameTestServer'
+            gameDirectory = gameTestDirectory.get().asFile
+            loadedMods = [mods.clockwork_tests]
+            taskBefore prepareGameTestMods
+        }
+    }
+}

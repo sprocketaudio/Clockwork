@@ -1,0 +1,23 @@
+{
+  "parent": "clockwork_colonies:an_honest_days_work",
+  "display": {
+    "icon": {
+      "id": "minecraft:clock"
+    },
+    "title": {
+      "translate": "advancements.clockwork_colonies.retirement.title"
+    },
+    "description": {
+      "translate": "advancements.clockwork_colonies.retirement.description"
+    },
+    "frame": "challenge"
+  },
+  "criteria": {
+    "event": {
+      "trigger": "clockwork_core:colony_event",
+      "conditions": {
+        "event": "clockwork_core:retirement"
+      }
+    }
+  }
+}

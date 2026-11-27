@@ -1,0 +1,26 @@
+modLoader = "javafml"
+loaderVersion = "[11,)"
+license = "All Rights Reserved"
+
+[[mods]]
+modId = "clockwork_core"
+version = "${clockworkVersion}"
+displayName = "Clockwork Core"
+description = "Shared infrastructure for Clockwork. A splash of water hastens the patina on unwaxed copper."
+
+[[mixins]]
+config = "clockwork_core.mixins.json"
+
+[[dependencies.clockwork_core]]
+modId = "neoforge"
+type = "required"
+versionRange = "[${neoForgeVersion},)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.clockwork_core]]
+modId = "minecraft"
+type = "required"
+versionRange = "[${minecraftVersion}]"
+ordering = "NONE"
+side = "BOTH"

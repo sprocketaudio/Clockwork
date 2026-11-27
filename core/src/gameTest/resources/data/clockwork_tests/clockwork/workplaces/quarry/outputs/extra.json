@@ -1,0 +1,6 @@
+{
+  "outputs": [
+    {"item": "minecraft:polished_tuff", "requires_tool_for": "minecraft:obsidian"},
+    {"item": "minecraft:tuff_bricks", "requires_tool_for": "minecraft:obsidian"}
+  ]
+}

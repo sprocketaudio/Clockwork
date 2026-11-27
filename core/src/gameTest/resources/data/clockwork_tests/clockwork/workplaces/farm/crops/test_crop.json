@@ -1,0 +1,14 @@
+{
+  "input": "minecraft:fern",
+  "plant": "minecraft:sweet_berry_bush",
+  "outputs": [
+    {
+      "item": "minecraft:sweet_berries",
+      "weight": 4
+    },
+    {
+      "item": "minecraft:glow_berries",
+      "weight": 1
+    }
+  ]
+}

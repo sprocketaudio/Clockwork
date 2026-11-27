@@ -1,0 +1,22 @@
+{
+  "parent": "clockwork_colonies:root",
+  "display": {
+    "icon": {
+      "id": "clockwork_colonies:town_hall"
+    },
+    "title": {
+      "translate": "advancements.clockwork_colonies.small_beginnings.title"
+    },
+    "description": {
+      "translate": "advancements.clockwork_colonies.small_beginnings.description"
+    }
+  },
+  "criteria": {
+    "event": {
+      "trigger": "clockwork_core:colony_event",
+      "conditions": {
+        "event": "clockwork_core:colony_founded"
+      }
+    }
+  }
+}

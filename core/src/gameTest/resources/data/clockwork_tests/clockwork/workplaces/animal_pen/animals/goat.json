@@ -1,0 +1,6 @@
+{
+  "entity": "minecraft:goat",
+  "outputs": [
+    {"item": "minecraft:string", "weight": 1}
+  ]
+}

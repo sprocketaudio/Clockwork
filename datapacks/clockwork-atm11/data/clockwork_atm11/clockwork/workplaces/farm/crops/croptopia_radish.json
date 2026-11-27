@@ -1,0 +1,15 @@
+{
+  "input": "croptopia:radish_seed",
+  "plant": "croptopia:radish_crop",
+  "outputs": [
+    {
+      "item": "croptopia:radish"
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "croptopia"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "parent": "clockwork_colonies:root",
+  "display": {
+    "icon": {
+      "id": "clockwork_core:miniature_statue"
+    },
+    "title": {
+      "translate": "advancements.clockwork_colonies.honey_i_shrunk_the_golem.title"
+    },
+    "description": {
+      "translate": "advancements.clockwork_colonies.honey_i_shrunk_the_golem.description"
+    }
+  },
+  "criteria": {
+    "event": {
+      "trigger": "clockwork_core:colony_event",
+      "conditions": {
+        "event": "clockwork_core:golem_shrunk"
+      }
+    }
+  }
+}

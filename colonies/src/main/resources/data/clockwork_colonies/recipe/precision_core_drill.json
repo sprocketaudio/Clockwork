@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " D ",
+    "HSD",
+    " G "
+  ],
+  "key": {
+    "D": "minecraft:diamond",
+    "H": "clockwork_colonies:reinforced_housing",
+    "S": "clockwork_colonies:drive_shaft",
+    "G": "clockwork_colonies:gear_assembly"
+  },
+  "result": {
+    "id": "clockwork_colonies:precision_core_drill"
+  }
+}

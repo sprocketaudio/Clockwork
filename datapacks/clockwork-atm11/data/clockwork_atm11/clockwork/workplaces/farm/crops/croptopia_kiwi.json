@@ -1,0 +1,15 @@
+{
+  "input": "croptopia:kiwi_seed",
+  "plant": "croptopia:kiwi_crop",
+  "outputs": [
+    {
+      "item": "croptopia:kiwi"
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "croptopia"
+    }
+  ]
+}

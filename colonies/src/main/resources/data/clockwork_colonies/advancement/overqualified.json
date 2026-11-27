@@ -1,0 +1,23 @@
+{
+  "parent": "clockwork_colonies:master_of_the_trade",
+  "display": {
+    "icon": {
+      "id": "minecraft:wheat_seeds"
+    },
+    "title": {
+      "translate": "advancements.clockwork_colonies.overqualified.title"
+    },
+    "description": {
+      "translate": "advancements.clockwork_colonies.overqualified.description"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "event": {
+      "trigger": "clockwork_core:colony_event",
+      "conditions": {
+        "event": "clockwork_colonies:overqualified"
+      }
+    }
+  }
+}

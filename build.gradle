@@ -1,0 +1,37 @@
+plugins {
+    id 'net.neoforged.moddev' version '2.0.148' apply false
+}
+
+subprojects {
+    apply plugin: 'java-library'
+    apply plugin: 'net.neoforged.moddev'
+
+    group = 'net.sprocketgames.clockwork'
+    version = clockworkVersion
+
+    base {
+        archivesName = "clockwork-${project.name}"
+    }
+
+    java.toolchain.languageVersion = JavaLanguageVersion.of(25)
+
+    neoForge {
+        version = neoForgeVersion
+    }
+
+    tasks.withType(JavaCompile).configureEach {
+        options.encoding = 'UTF-8'
+    }
+
+    tasks.named('processResources', ProcessResources) {
+        def versions = [
+            clockworkVersion: clockworkVersion,
+            minecraftVersion: minecraftVersion,
+            neoForgeVersion: neoForgeVersion
+        ]
+        inputs.properties versions
+        filesMatching('META-INF/neoforge.mods.toml') {
+            expand versions
+        }
+    }
+}

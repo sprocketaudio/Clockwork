@@ -1,0 +1,12 @@
+{
+  "outputs": [
+    {"item": "minecraft:cobblestone", "requires_tool_for": "minecraft:stone"},
+    {"item": "minecraft:stone"},
+    {"item": "minecraft:sand"},
+    {"item": "minecraft:gravel"},
+    {"item": "minecraft:dirt"},
+    {"item": "minecraft:andesite"},
+    {"item": "minecraft:granite"},
+    {"item": "minecraft:calcite"}
+  ]
+}

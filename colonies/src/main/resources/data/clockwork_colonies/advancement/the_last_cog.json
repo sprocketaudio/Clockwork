@@ -1,0 +1,24 @@
+{
+  "parent": "clockwork_colonies:against_all_odds",
+  "display": {
+    "icon": {
+      "id": "clockwork_colonies:gear_assembly"
+    },
+    "title": {
+      "translate": "advancements.clockwork_colonies.the_last_cog.title"
+    },
+    "description": {
+      "translate": "advancements.clockwork_colonies.the_last_cog.description"
+    },
+    "frame": "goal",
+    "hidden": true
+  },
+  "criteria": {
+    "event": {
+      "trigger": "clockwork_core:colony_event",
+      "conditions": {
+        "event": "clockwork_core:the_last_cog"
+      }
+    }
+  }
+}

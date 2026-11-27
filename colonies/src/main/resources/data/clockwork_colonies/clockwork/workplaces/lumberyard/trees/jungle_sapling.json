@@ -1,0 +1,21 @@
+{
+  "input": "minecraft:jungle_sapling",
+  "tree": {
+    "log": "minecraft:jungle_log",
+    "leaves": "minecraft:jungle_leaves"
+  },
+  "outputs": [
+    {
+      "item": "minecraft:jungle_log",
+      "weight": 80
+    },
+    {
+      "item": "minecraft:jungle_sapling",
+      "weight": 15
+    },
+    {
+      "item": "minecraft:stick",
+      "weight": 5
+    }
+  ]
+}

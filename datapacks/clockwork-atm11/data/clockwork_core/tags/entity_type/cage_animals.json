@@ -1,0 +1,40 @@
+{
+  "values": [
+    {
+      "id": "livingthings:ostrich",
+      "required": false
+    },
+    {
+      "id": "livingthings:peacock",
+      "required": false
+    },
+    {
+      "id": "livingthings:giraffe",
+      "required": false
+    },
+    {
+      "id": "livingthings:koala",
+      "required": false
+    },
+    {
+      "id": "livingthings:raccoon",
+      "required": false
+    },
+    {
+      "id": "twilightforest:bighorn_sheep",
+      "required": false
+    },
+    {
+      "id": "twilightforest:boar",
+      "required": false
+    },
+    {
+      "id": "twilightforest:deer",
+      "required": false
+    },
+    {
+      "id": "twilightforest:dwarf_rabbit",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "input": "croptopia:celery_seed",
+  "plant": "croptopia:celery_crop",
+  "outputs": [
+    {
+      "item": "croptopia:celery"
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "croptopia"
+    }
+  ]
+}

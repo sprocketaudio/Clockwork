@@ -1,0 +1,22 @@
+{
+  "input": "croptopia:avocado_sapling",
+  "tree": {
+    "log": "minecraft:spruce_log",
+    "leaves": "minecraft:oak_leaves"
+  },
+  "outputs": [
+    {
+      "item": "croptopia:avocado",
+      "weight": 4
+    },
+    {
+      "item": "croptopia:avocado_sapling"
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "croptopia"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "input": "productivefarming:rye_seeds",
+  "plant": "productivefarming:rye",
+  "outputs": [
+    {
+      "item": "productivefarming:rye"
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "productivefarming"
+    }
+  ]
+}

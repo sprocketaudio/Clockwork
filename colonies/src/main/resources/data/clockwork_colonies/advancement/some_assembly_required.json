@@ -1,0 +1,23 @@
+{
+  "parent": "clockwork_colonies:against_all_odds",
+  "display": {
+    "icon": {
+      "id": "clockwork_colonies:repair_station"
+    },
+    "title": {
+      "translate": "advancements.clockwork_colonies.some_assembly_required.title"
+    },
+    "description": {
+      "translate": "advancements.clockwork_colonies.some_assembly_required.description"
+    },
+    "frame": "goal"
+  },
+  "criteria": {
+    "event": {
+      "trigger": "clockwork_core:colony_event",
+      "conditions": {
+        "event": "clockwork_core:some_assembly_required"
+      }
+    }
+  }
+}

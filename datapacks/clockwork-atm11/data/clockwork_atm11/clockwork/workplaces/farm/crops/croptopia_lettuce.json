@@ -1,0 +1,15 @@
+{
+  "input": "croptopia:lettuce_seed",
+  "plant": "croptopia:lettuce_crop",
+  "outputs": [
+    {
+      "item": "croptopia:lettuce"
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "croptopia"
+    }
+  ]
+}

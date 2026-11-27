@@ -1,0 +1,22 @@
+{
+  "variants": {
+    "active=false,facing=north": {
+      "model": "clockwork_core:block/shrinking_machine"
+    },
+    "active=false,facing=east": {
+      "model": "clockwork_core:block/shrinking_machine",
+      "y": 90
+    },
+    "active=false,facing=south": {
+      "model": "clockwork_core:block/shrinking_machine",
+      "y": 180
+    },
+    "active=false,facing=west": {
+      "model": "clockwork_core:block/shrinking_machine",
+      "y": 270
+    },
+    "active=true": {
+      "model": "clockwork_core:block/shrinking_machine_active"
+    }
+  }
+}

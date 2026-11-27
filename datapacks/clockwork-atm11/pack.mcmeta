@@ -1,0 +1,13 @@
+{
+  "pack": {
+    "description": "Clockwork integration for All the Mods 11",
+    "min_format": [
+      101,
+      1
+    ],
+    "max_format": [
+      101,
+      1
+    ]
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "machine": "clockwork_colonies:precision_core_drill",
+  "outputs": [
+    {
+      "item": "silentgems:aquamarine",
+      "weight": 1,
+      "requires_tool_for": "silentgems:aquamarine_ore"
+    },
+    {
+      "item": "silentgems:carnelian",
+      "weight": 1,
+      "requires_tool_for": "silentgems:carnelian_ore"
+    },
+    {
+      "item": "silentgems:citrine",
+      "weight": 1,
+      "requires_tool_for": "silentgems:citrine_ore"
+    },
+    {
+      "item": "silentgems:garnet",
+      "weight": 1,
+      "requires_tool_for": "silentgems:garnet_ore"
+    },
+    {
+      "item": "silentgems:iolite",
+      "weight": 1,
+      "requires_tool_for": "silentgems:iolite_ore"
+    },
+    {
+      "item": "silentgems:opal",
+      "weight": 1,
+      "requires_tool_for": "silentgems:opal_ore"
+    },
+    {
+      "item": "silentgems:topaz",
+      "weight": 1,
+      "requires_tool_for": "silentgems:topaz_ore"
+    },
+    {
+      "item": "silentgems:turquoise",
+      "weight": 1,
+      "requires_tool_for": "silentgems:turquoise_ore"
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "silentgems"
+    }
+  ]
+}

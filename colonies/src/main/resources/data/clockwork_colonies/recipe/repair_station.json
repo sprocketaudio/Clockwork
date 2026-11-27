@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PGP",
+    "CTC",
+    "PXP"
+  ],
+  "key": {
+    "G": "clockwork_colonies:gear_assembly",
+    "C": "minecraft:copper_block",
+    "T": "minecraft:smithing_table",
+    "P": "minecraft:polished_tuff",
+    "X": "minecraft:ghast_tear"
+  },
+  "result": {
+    "id": "clockwork_colonies:repair_station"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "FAF",
+    "CGC",
+    "LSL"
+  ],
+  "key": {
+    "F": "#minecraft:wooden_fences",
+    "A": "minecraft:iron_axe",
+    "C": "minecraft:copper_block",
+    "G": "clockwork_colonies:gear_assembly",
+    "L": "#minecraft:logs",
+    "S": "#minecraft:saplings"
+  },
+  "result": {
+    "id": "clockwork_colonies:lumberyard"
+  }
+}

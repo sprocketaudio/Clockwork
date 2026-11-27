@@ -1,0 +1,9 @@
+{
+  "input": "minecraft:torchflower_seeds",
+  "outputs": [
+    {
+      "item": "minecraft:torchflower",
+      "weight": 100
+    }
+  ]
+}

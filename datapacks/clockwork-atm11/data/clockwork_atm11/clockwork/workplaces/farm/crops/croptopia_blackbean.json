@@ -1,0 +1,15 @@
+{
+  "input": "croptopia:blackbean_seed",
+  "plant": "croptopia:blackbean_crop",
+  "outputs": [
+    {
+      "item": "croptopia:blackbean"
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "croptopia"
+    }
+  ]
+}

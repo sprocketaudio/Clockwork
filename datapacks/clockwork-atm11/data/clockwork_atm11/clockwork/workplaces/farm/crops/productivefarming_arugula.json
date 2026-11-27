@@ -1,0 +1,15 @@
+{
+  "input": "productivefarming:arugula_seeds",
+  "plant": "productivefarming:arugula",
+  "outputs": [
+    {
+      "item": "productivefarming:arugula"
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "productivefarming"
+    }
+  ]
+}

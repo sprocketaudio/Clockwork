@@ -1,0 +1,9 @@
+{
+  "input": "minecraft:sugar_cane",
+  "outputs": [
+    {
+      "item": "minecraft:sugar_cane",
+      "weight": 100
+    }
+  ]
+}

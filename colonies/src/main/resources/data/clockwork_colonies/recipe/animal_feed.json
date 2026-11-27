@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:wheat",
+    "minecraft:wheat_seeds",
+    "minecraft:carrot"
+  ],
+  "result": {
+    "id": "clockwork_colonies:animal_feed",
+    "count": 4
+  }
+}

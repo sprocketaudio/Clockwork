@@ -1,0 +1,22 @@
+{
+  "input": "croptopia:orange_sapling",
+  "tree": {
+    "log": "minecraft:oak_log",
+    "leaves": "minecraft:oak_leaves"
+  },
+  "outputs": [
+    {
+      "item": "croptopia:orange",
+      "weight": 4
+    },
+    {
+      "item": "croptopia:orange_sapling"
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "croptopia"
+    }
+  ]
+}

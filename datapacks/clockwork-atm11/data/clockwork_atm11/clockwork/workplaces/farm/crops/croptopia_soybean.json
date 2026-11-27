@@ -1,0 +1,15 @@
+{
+  "input": "croptopia:soybean_seed",
+  "plant": "croptopia:soybean_crop",
+  "outputs": [
+    {
+      "item": "croptopia:soybean"
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "croptopia"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "input": "croptopia:basil_seed",
+  "plant": "croptopia:basil_crop",
+  "outputs": [
+    {
+      "item": "croptopia:basil"
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "croptopia"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "input": "minecraft:beetroot_seeds",
+  "outputs": [
+    {
+      "item": "minecraft:beetroot",
+      "weight": 80
+    },
+    {
+      "item": "minecraft:beetroot_seeds",
+      "weight": 20
+    }
+  ]
+}

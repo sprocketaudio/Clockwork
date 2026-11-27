@@ -1,0 +1,33 @@
+{
+  "model": {
+    "type": "minecraft:special",
+    "base": "clockwork_core:item/miniature_statue",
+    "model": {
+      "type": "clockwork_core:miniature_statue"
+    },
+    "transformation": {
+      "left_rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "right_rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "scale": [
+        1.0,
+        -1.0,
+        -1.0
+      ],
+      "translation": [
+        0.5,
+        1.5,
+        0.5
+      ]
+    }
+  }
+}

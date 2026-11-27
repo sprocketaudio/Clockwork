@@ -1,0 +1,24 @@
+{
+  "parent": "clockwork_colonies:honey_i_shrunk_the_golem",
+  "display": {
+    "icon": {
+      "id": "clockwork_core:miniature_statue"
+    },
+    "title": {
+      "translate": "advancements.clockwork_colonies.not_a_single_brain_cell.title"
+    },
+    "description": {
+      "translate": "advancements.clockwork_colonies.not_a_single_brain_cell.description"
+    },
+    "frame": "task",
+    "hidden": true
+  },
+  "criteria": {
+    "event": {
+      "trigger": "clockwork_core:colony_event",
+      "conditions": {
+        "event": "clockwork_core:not_a_single_brain_cell"
+      }
+    }
+  }
+}

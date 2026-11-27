@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "CCC",
+    "TPT",
+    "TGT"
+  ],
+  "key": {
+    "C": "minecraft:copper_block",
+    "T": "minecraft:polished_tuff",
+    "P": "minecraft:piston",
+    "G": "clockwork_colonies:gear_assembly"
+  },
+  "result": {
+    "id": "clockwork_core:shrinking_machine"
+  }
+}

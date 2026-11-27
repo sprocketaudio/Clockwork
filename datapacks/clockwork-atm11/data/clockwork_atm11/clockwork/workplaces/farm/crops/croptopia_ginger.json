@@ -1,0 +1,15 @@
+{
+  "input": "croptopia:ginger_seed",
+  "plant": "croptopia:ginger_crop",
+  "outputs": [
+    {
+      "item": "croptopia:ginger"
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "croptopia"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "input": "regions_unexplored:redwood_sapling",
+  "tree": {
+    "log": "regions_unexplored:redwood_log",
+    "leaves": "regions_unexplored:redwood_leaves"
+  },
+  "outputs": [
+    {
+      "item": "regions_unexplored:redwood_log",
+      "weight": 4
+    },
+    {
+      "item": "regions_unexplored:redwood_sapling"
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "regions_unexplored"
+    }
+  ]
+}

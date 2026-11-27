@@ -1,0 +1,78 @@
+{
+  "parent": "minecraft:block/block",
+  "ambientocclusion": false,
+  "textures": {
+    "machine": "clockwork_core:block/shrinking_machine",
+    "particle": "clockwork_core:block/shrinking_machine"
+  },
+  "elements": [
+    {
+      "from": [
+        2.5,
+        12.98,
+        4.47
+      ],
+      "to": [
+        4.25,
+        13.94,
+        4.6
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            14.9375,
+            4.515,
+            15.375,
+            4.755
+          ],
+          "texture": "#machine"
+        },
+        "south": {
+          "uv": [
+            12.625,
+            4.515,
+            13.0625,
+            4.755
+          ],
+          "texture": "#machine"
+        },
+        "east": {
+          "uv": [
+            14.85,
+            4.515,
+            14.8825,
+            4.755
+          ],
+          "texture": "#machine"
+        },
+        "west": {
+          "uv": [
+            13.1175,
+            4.515,
+            13.15,
+            4.755
+          ],
+          "texture": "#machine"
+        },
+        "up": {
+          "uv": [
+            12.625,
+            5.1175,
+            13.0625,
+            5.15
+          ],
+          "texture": "#machine"
+        },
+        "down": {
+          "uv": [
+            12.625,
+            6.85,
+            13.0625,
+            6.8825
+          ],
+          "texture": "#machine"
+        }
+      }
+    }
+  ]
+}

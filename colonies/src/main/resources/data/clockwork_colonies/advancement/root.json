@@ -1,0 +1,21 @@
+{
+  "display": {
+    "icon": {
+      "id": "clockwork_colonies:gear_assembly"
+    },
+    "title": {
+      "translate": "advancements.clockwork_colonies.root.title"
+    },
+    "description": {
+      "translate": "advancements.clockwork_colonies.root.description"
+    },
+    "background": "minecraft:block/exposed_cut_copper",
+    "show_toast": false,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "event": {
+      "trigger": "clockwork_core:colony_event"
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "parent": "clockwork_colonies:a_well_greased_machine",
+  "display": {
+    "icon": {
+      "id": "minecraft:gold_ingot"
+    },
+    "title": {
+      "translate": "advancements.clockwork_colonies.the_perfect_machine.title"
+    },
+    "description": {
+      "translate": "advancements.clockwork_colonies.the_perfect_machine.description"
+    },
+    "frame": "goal"
+  },
+  "criteria": {
+    "event": {
+      "trigger": "clockwork_core:colony_event",
+      "conditions": {
+        "event": "clockwork_core:the_perfect_machine"
+      }
+    }
+  }
+}

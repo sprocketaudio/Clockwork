@@ -1,0 +1,23 @@
+{
+  "parent": "clockwork_colonies:an_honest_days_work",
+  "display": {
+    "icon": {
+      "id": "clockwork_colonies:mine"
+    },
+    "title": {
+      "translate": "advancements.clockwork_colonies.industrial_revolution.title"
+    },
+    "description": {
+      "translate": "advancements.clockwork_colonies.industrial_revolution.description"
+    },
+    "frame": "goal"
+  },
+  "criteria": {
+    "event": {
+      "trigger": "clockwork_core:colony_event",
+      "conditions": {
+        "event": "clockwork_colonies:industrial_revolution"
+      }
+    }
+  }
+}

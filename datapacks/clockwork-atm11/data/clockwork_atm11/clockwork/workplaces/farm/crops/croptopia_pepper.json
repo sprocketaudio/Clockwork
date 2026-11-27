@@ -1,0 +1,15 @@
+{
+  "input": "croptopia:pepper_seed",
+  "plant": "croptopia:pepper_crop",
+  "outputs": [
+    {
+      "item": "croptopia:pepper"
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "croptopia"
+    }
+  ]
+}

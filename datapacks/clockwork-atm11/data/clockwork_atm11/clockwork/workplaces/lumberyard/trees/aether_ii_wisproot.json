@@ -1,0 +1,22 @@
+{
+  "input": "aether_ii:wisproot_sapling",
+  "tree": {
+    "log": "aether_ii:wisproot_log",
+    "leaves": "aether_ii:wisproot_leaves"
+  },
+  "outputs": [
+    {
+      "item": "aether_ii:wisproot_log",
+      "weight": 4
+    },
+    {
+      "item": "aether_ii:wisproot_sapling"
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "aether_ii"
+    }
+  ]
+}

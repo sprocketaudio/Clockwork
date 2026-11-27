@@ -1,0 +1,10 @@
+{
+  "input": "alltheores:raw_zinc",
+  "recipe": "alltheores:smelting/zinc/raw_from_smelting",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "alltheores"
+    }
+  ]
+}

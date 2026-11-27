@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "ingredient": "minecraft:clay_ball",
+  "result": { "id": "minecraft:brick", "count": 2 },
+  "experience": 0.0,
+  "cookingtime": 60
+}

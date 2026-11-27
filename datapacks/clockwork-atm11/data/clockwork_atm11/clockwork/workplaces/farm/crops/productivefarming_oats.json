@@ -1,0 +1,15 @@
+{
+  "input": "productivefarming:oats_seeds",
+  "plant": "productivefarming:oats",
+  "outputs": [
+    {
+      "item": "productivefarming:oats"
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "productivefarming"
+    }
+  ]
+}

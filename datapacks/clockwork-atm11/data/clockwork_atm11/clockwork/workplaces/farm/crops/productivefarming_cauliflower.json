@@ -1,0 +1,15 @@
+{
+  "input": "productivefarming:cauliflower_seeds",
+  "plant": "productivefarming:cauliflower",
+  "outputs": [
+    {
+      "item": "productivefarming:cauliflower"
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "productivefarming"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "input": "productivefarming:celery_seeds",
+  "plant": "productivefarming:celery",
+  "outputs": [
+    {
+      "item": "productivefarming:celery"
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "productivefarming"
+    }
+  ]
+}

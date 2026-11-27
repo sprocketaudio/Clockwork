@@ -1,0 +1,9 @@
+{
+  "neoforge:conditions": [
+    {"type": "neoforge:mod_loaded", "modid": "clockwork_test_absent"}
+  ],
+  "machine": "minecraft:stick",
+  "outputs": [
+    {"item": "clockwork_test_absent:proprietary_ore"}
+  ]
+}

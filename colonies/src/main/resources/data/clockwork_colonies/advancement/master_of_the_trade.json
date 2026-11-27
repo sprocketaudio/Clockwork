@@ -1,0 +1,23 @@
+{
+  "parent": "clockwork_colonies:an_honest_days_work",
+  "display": {
+    "icon": {
+      "id": "clockwork_colonies:gear_assembly"
+    },
+    "title": {
+      "translate": "advancements.clockwork_colonies.master_of_the_trade.title"
+    },
+    "description": {
+      "translate": "advancements.clockwork_colonies.master_of_the_trade.description"
+    },
+    "frame": "goal"
+  },
+  "criteria": {
+    "event": {
+      "trigger": "clockwork_core:colony_event",
+      "conditions": {
+        "event": "clockwork_colonies:master_of_the_trade"
+      }
+    }
+  }
+}

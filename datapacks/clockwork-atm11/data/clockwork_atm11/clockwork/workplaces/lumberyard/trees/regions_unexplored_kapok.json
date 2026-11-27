@@ -1,0 +1,22 @@
+{
+  "input": "regions_unexplored:kapok_sapling",
+  "tree": {
+    "log": "regions_unexplored:kapok_log",
+    "leaves": "regions_unexplored:kapok_leaves"
+  },
+  "outputs": [
+    {
+      "item": "regions_unexplored:kapok_log",
+      "weight": 4
+    },
+    {
+      "item": "regions_unexplored:kapok_sapling"
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "regions_unexplored"
+    }
+  ]
+}

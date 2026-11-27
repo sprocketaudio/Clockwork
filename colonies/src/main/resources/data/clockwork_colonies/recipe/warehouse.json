@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "XGX",
+    "CLC",
+    "TLT"
+  ],
+  "key": {
+    "X": "minecraft:chest",
+    "G": "clockwork_colonies:gear_assembly",
+    "C": "minecraft:copper_block",
+    "L": "#minecraft:logs",
+    "T": "minecraft:polished_tuff"
+  },
+  "result": {
+    "id": "clockwork_colonies:warehouse"
+  }
+}

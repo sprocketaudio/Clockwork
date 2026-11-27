@@ -1,0 +1,46 @@
+{
+  "machine": "clockwork_colonies:rotary_borer",
+  "outputs": [
+    {
+      "item": "alltheores:raw_aluminum",
+      "weight": 2,
+      "requires_tool_for": "alltheores:aluminum_ore"
+    },
+    {
+      "item": "alltheores:raw_lead",
+      "weight": 2,
+      "requires_tool_for": "alltheores:lead_ore"
+    },
+    {
+      "item": "alltheores:raw_nickel",
+      "weight": 2,
+      "requires_tool_for": "alltheores:nickel_ore"
+    },
+    {
+      "item": "alltheores:raw_osmium",
+      "weight": 2,
+      "requires_tool_for": "alltheores:osmium_ore"
+    },
+    {
+      "item": "alltheores:raw_silver",
+      "weight": 2,
+      "requires_tool_for": "alltheores:silver_ore"
+    },
+    {
+      "item": "alltheores:raw_tin",
+      "weight": 2,
+      "requires_tool_for": "alltheores:tin_ore"
+    },
+    {
+      "item": "alltheores:raw_zinc",
+      "weight": 2,
+      "requires_tool_for": "alltheores:zinc_ore"
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "alltheores"
+    }
+  ]
+}

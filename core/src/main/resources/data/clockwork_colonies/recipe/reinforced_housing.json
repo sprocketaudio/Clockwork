@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "CIC",
+    "ITI",
+    "CIC"
+  ],
+  "key": {
+    "C": "minecraft:copper_block",
+    "I": "minecraft:iron_ingot",
+    "T": "minecraft:polished_tuff"
+  },
+  "result": {
+    "id": "clockwork_colonies:reinforced_housing"
+  }
+}

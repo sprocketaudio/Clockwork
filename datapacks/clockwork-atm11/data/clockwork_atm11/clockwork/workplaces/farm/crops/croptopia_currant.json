@@ -1,0 +1,15 @@
+{
+  "input": "croptopia:currant_seed",
+  "plant": "croptopia:currant_crop",
+  "outputs": [
+    {
+      "item": "croptopia:currant"
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "croptopia"
+    }
+  ]
+}

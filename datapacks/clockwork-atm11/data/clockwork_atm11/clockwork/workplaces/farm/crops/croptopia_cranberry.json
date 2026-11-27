@@ -1,0 +1,15 @@
+{
+  "input": "croptopia:cranberry_seed",
+  "plant": "croptopia:cranberry_crop",
+  "outputs": [
+    {
+      "item": "croptopia:cranberry"
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "croptopia"
+    }
+  ]
+}

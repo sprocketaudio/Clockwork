@@ -1,0 +1,9 @@
+{
+  "model": {
+    "type": "minecraft:special",
+    "base": "clockwork_core:item/miniature_animal",
+    "model": {
+      "type": "clockwork_core:miniature_animal"
+    }
+  }
+}

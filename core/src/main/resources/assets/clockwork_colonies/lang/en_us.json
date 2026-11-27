@@ -1,0 +1,9 @@
+{
+  "block.clockwork_colonies.town_hall": "Town Hall",
+  "block.clockwork_colonies.town_hall.summary": "Founds a colony and sets its territory and worker capacity.",
+  "item.clockwork_colonies.gear_assembly": "Gear Assembly",
+  "item.clockwork_colonies.reinforced_housing": "Reinforced Housing",
+  "item.clockwork_colonies.drive_shaft": "Drive Shaft",
+  "item.clockwork_colonies.workplace_upgrade_kit_2": "Building Upgrade Kit (Level 2)",
+  "item.clockwork_colonies.workplace_upgrade_kit_3": "Building Upgrade Kit (Level 3)"
+}

@@ -1,0 +1,22 @@
+{
+  "input": "productivetrees:hazel_sapling",
+  "tree": {
+    "log": "productivetrees:hazel_log",
+    "leaves": "productivetrees:hazel_leaves"
+  },
+  "outputs": [
+    {
+      "item": "productivetrees:hazel_log",
+      "weight": 4
+    },
+    {
+      "item": "productivetrees:hazel_sapling"
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "productivetrees"
+    }
+  ]
+}

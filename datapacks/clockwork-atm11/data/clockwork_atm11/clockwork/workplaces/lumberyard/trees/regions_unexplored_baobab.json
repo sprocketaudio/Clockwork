@@ -1,0 +1,22 @@
+{
+  "input": "regions_unexplored:baobab_sapling",
+  "tree": {
+    "log": "regions_unexplored:baobab_log",
+    "leaves": "regions_unexplored:baobab_leaves"
+  },
+  "outputs": [
+    {
+      "item": "regions_unexplored:baobab_log",
+      "weight": 4
+    },
+    {
+      "item": "regions_unexplored:baobab_sapling"
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "regions_unexplored"
+    }
+  ]
+}

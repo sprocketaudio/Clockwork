@@ -1,0 +1,23 @@
+{
+  "parent": "clockwork_colonies:an_honest_days_work",
+  "display": {
+    "icon": {
+      "id": "clockwork_colonies:warehouse"
+    },
+    "title": {
+      "translate": "advancements.clockwork_colonies.special_delivery.title"
+    },
+    "description": {
+      "translate": "advancements.clockwork_colonies.special_delivery.description"
+    },
+    "frame": "goal"
+  },
+  "criteria": {
+    "event": {
+      "trigger": "clockwork_core:colony_event",
+      "conditions": {
+        "event": "clockwork_colonies:hauler_delivery"
+      }
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " I ",
+    "GPR"
+  ],
+  "key": {
+    "I": "minecraft:iron_ingot",
+    "G": "clockwork_colonies:gear_assembly",
+    "P": "minecraft:piston",
+    "R": "minecraft:redstone"
+  },
+  "result": {
+    "id": "clockwork_colonies:mechanical_piston"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "input": "croptopia:greenonion_seed",
+  "plant": "croptopia:greenonion_crop",
+  "outputs": [
+    {
+      "item": "croptopia:greenonion"
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "croptopia"
+    }
+  ]
+}

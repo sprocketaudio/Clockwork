@@ -1,0 +1,22 @@
+{
+  "input": "regions_unexplored:dead_sapling",
+  "tree": {
+    "log": "regions_unexplored:dead_log",
+    "leaves": "regions_unexplored:dead_leaves"
+  },
+  "outputs": [
+    {
+      "item": "regions_unexplored:dead_log",
+      "weight": 4
+    },
+    {
+      "item": "regions_unexplored:dead_sapling"
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "regions_unexplored"
+    }
+  ]
+}

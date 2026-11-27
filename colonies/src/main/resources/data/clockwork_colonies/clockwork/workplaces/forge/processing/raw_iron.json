@@ -1,0 +1,4 @@
+{
+  "input": "minecraft:raw_iron",
+  "recipe": "minecraft:iron_ingot_from_smelting_raw_iron"
+}

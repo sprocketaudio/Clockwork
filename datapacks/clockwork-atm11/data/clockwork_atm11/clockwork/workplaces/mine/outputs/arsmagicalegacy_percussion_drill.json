@@ -1,0 +1,31 @@
+{
+  "machine": "clockwork_colonies:percussion_drill",
+  "outputs": [
+    {
+      "item": "arsmagicalegacy:vinteum_dust",
+      "weight": 2,
+      "requires_tool_for": "arsmagicalegacy:vinteum_ore"
+    },
+    {
+      "item": "arsmagicalegacy:chimerite",
+      "weight": 1,
+      "requires_tool_for": "arsmagicalegacy:chimerite_ore"
+    },
+    {
+      "item": "arsmagicalegacy:topaz",
+      "weight": 1,
+      "requires_tool_for": "arsmagicalegacy:topaz_ore"
+    },
+    {
+      "item": "arsmagicalegacy:moonstone",
+      "weight": 1,
+      "requires_tool_for": "arsmagicalegacy:moonstone_ore"
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "arsmagicalegacy"
+    }
+  ]
+}

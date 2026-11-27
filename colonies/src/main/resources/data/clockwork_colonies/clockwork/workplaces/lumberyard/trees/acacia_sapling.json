@@ -1,0 +1,21 @@
+{
+  "input": "minecraft:acacia_sapling",
+  "tree": {
+    "log": "minecraft:acacia_log",
+    "leaves": "minecraft:acacia_leaves"
+  },
+  "outputs": [
+    {
+      "item": "minecraft:acacia_log",
+      "weight": 80
+    },
+    {
+      "item": "minecraft:acacia_sapling",
+      "weight": 15
+    },
+    {
+      "item": "minecraft:stick",
+      "weight": 5
+    }
+  ]
+}

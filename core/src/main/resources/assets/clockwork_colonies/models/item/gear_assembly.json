@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "clockwork_colonies:item/gear_assembly"
+  }
+}

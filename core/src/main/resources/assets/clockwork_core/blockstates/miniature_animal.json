@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "clockwork_core:block/miniature_animal"
+    }
+  }
+}

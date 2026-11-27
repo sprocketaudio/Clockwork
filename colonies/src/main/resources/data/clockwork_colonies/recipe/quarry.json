@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "FCF",
+    "CPC",
+    "SSS"
+  ],
+  "key": {
+    "F": "#minecraft:wooden_fences",
+    "C": "minecraft:copper_block",
+    "P": "minecraft:iron_pickaxe",
+    "S": "minecraft:cobblestone"
+  },
+  "result": {
+    "id": "clockwork_colonies:quarry"
+  }
+}

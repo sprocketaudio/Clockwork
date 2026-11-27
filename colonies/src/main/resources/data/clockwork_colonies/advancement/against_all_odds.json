@@ -1,0 +1,23 @@
+{
+  "parent": "clockwork_colonies:a_well_greased_machine",
+  "display": {
+    "icon": {
+      "id": "clockwork_colonies:gear_assembly"
+    },
+    "title": {
+      "translate": "advancements.clockwork_colonies.against_all_odds.title"
+    },
+    "description": {
+      "translate": "advancements.clockwork_colonies.against_all_odds.description"
+    },
+    "frame": "goal"
+  },
+  "criteria": {
+    "event": {
+      "trigger": "clockwork_core:colony_event",
+      "conditions": {
+        "event": "clockwork_core:against_all_odds"
+      }
+    }
+  }
+}

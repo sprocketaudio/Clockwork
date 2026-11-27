@@ -1,0 +1,7 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "net.sprocketgames.clockwork.core.mixin",
+  "mixins": ["CopperGolemMixin"],
+  "injectors": { "defaultRequire": 1 }
+}

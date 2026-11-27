@@ -1,0 +1,11 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#clockwork_colonies:has_discoveries",
+  "features": [
+    "clockwork_colonies:abandoned_outpost",
+    "clockwork_colonies:abandoned_settlement",
+    "clockwork_colonies:active_outpost",
+    "clockwork_colonies:active_settlement"
+  ],
+  "step": "top_layer_modification"
+}

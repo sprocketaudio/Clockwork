@@ -1,0 +1,15 @@
+{
+  "input": "croptopia:olive_seed",
+  "plant": "croptopia:olive_crop",
+  "outputs": [
+    {
+      "item": "croptopia:olive"
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "croptopia"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "input": "croptopia:zucchini_seed",
+  "plant": "croptopia:zucchini_crop",
+  "outputs": [
+    {
+      "item": "croptopia:zucchini"
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "croptopia"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "machine": "clockwork_colonies:percussion_drill",
+  "outputs": [
+    {
+      "item": "minecraft:redstone",
+      "weight": 4,
+      "requires_tool_for": "minecraft:redstone_ore"
+    },
+    {
+      "item": "minecraft:lapis_lazuli",
+      "weight": 3,
+      "requires_tool_for": "minecraft:lapis_ore"
+    },
+    {
+      "item": "minecraft:amethyst_shard",
+      "weight": 2,
+      "requires_tool_for": "minecraft:amethyst_cluster"
+    }
+  ]
+}

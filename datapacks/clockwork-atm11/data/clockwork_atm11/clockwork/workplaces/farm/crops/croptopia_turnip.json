@@ -1,0 +1,15 @@
+{
+  "input": "croptopia:turnip_seed",
+  "plant": "croptopia:turnip_crop",
+  "outputs": [
+    {
+      "item": "croptopia:turnip"
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "croptopia"
+    }
+  ]
+}

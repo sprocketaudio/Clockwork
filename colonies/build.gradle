@@ -1,0 +1,23 @@
+repositories {
+    maven {
+        url = 'https://cursemaven.com'
+        content {
+            includeModule 'curse.maven', 'jei-238222'
+            includeModule 'curse.maven', 'jade-324717'
+        }
+    }
+}
+
+dependencies {
+    implementation project(':core')
+    compileOnly('curse.maven:jei-238222:9729315') { transitive = false }
+    compileOnly('curse.maven:jade-324717:9156414') { transitive = false }
+}
+
+neoForge {
+    mods {
+        clockwork_colonies {
+            sourceSet sourceSets.main
+        }
+    }
+}

@@ -1,0 +1,15 @@
+{
+  "input": "productivefarming:cabbage_seeds",
+  "plant": "productivefarming:cabbage",
+  "outputs": [
+    {
+      "item": "productivefarming:cabbage"
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "productivefarming"
+    }
+  ]
+}

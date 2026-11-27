@@ -1,0 +1,23 @@
+{
+  "parent": "clockwork_colonies:fully_operational",
+  "display": {
+    "icon": {
+      "id": "clockwork_colonies:town_hall"
+    },
+    "title": {
+      "translate": "advancements.clockwork_colonies.a_clockwork_empire.title"
+    },
+    "description": {
+      "translate": "advancements.clockwork_colonies.a_clockwork_empire.description"
+    },
+    "frame": "challenge"
+  },
+  "criteria": {
+    "event": {
+      "trigger": "clockwork_core:colony_event",
+      "conditions": {
+        "event": "clockwork_core:town_hall_maximized"
+      }
+    }
+  }
+}

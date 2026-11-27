@@ -1,0 +1,15 @@
+{
+  "input": "productivefarming:spinach_seeds",
+  "plant": "productivefarming:spinach",
+  "outputs": [
+    {
+      "item": "productivefarming:spinach"
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "productivefarming"
+    }
+  ]
+}

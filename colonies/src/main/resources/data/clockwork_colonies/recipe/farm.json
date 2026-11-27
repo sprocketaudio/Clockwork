@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "FHF",
+    "CGC",
+    "DSD"
+  ],
+  "key": {
+    "F": "#minecraft:wooden_fences",
+    "H": "minecraft:iron_hoe",
+    "C": "minecraft:copper_block",
+    "G": "clockwork_colonies:gear_assembly",
+    "D": "minecraft:dirt",
+    "S": "minecraft:wheat_seeds"
+  },
+  "result": {
+    "id": "clockwork_colonies:farm"
+  }
+}

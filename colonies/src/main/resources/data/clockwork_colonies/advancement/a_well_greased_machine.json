@@ -1,0 +1,23 @@
+{
+  "parent": "clockwork_colonies:honey_i_shrunk_the_golem",
+  "display": {
+    "icon": {
+      "id": "clockwork_colonies:lubricant"
+    },
+    "title": {
+      "translate": "advancements.clockwork_colonies.a_well_greased_machine.title"
+    },
+    "description": {
+      "translate": "advancements.clockwork_colonies.a_well_greased_machine.description"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "event": {
+      "trigger": "clockwork_core:colony_event",
+      "conditions": {
+        "event": "clockwork_core:a_well_greased_machine"
+      }
+    }
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "input": "productivefarming:spearmint_seeds",
+  "plant": "productivefarming:spearmint",
+  "outputs": [
+    {
+      "item": "productivefarming:spearmint"
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "productivefarming"
+    }
+  ]
+}

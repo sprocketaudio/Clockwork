@@ -1,0 +1,15 @@
+{
+  "input": "croptopia:raspberry_seed",
+  "plant": "croptopia:raspberry_crop",
+  "outputs": [
+    {
+      "item": "croptopia:raspberry"
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "croptopia"
+    }
+  ]
+}

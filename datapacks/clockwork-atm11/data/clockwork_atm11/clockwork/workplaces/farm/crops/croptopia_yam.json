@@ -1,0 +1,15 @@
+{
+  "input": "croptopia:yam_seed",
+  "plant": "croptopia:yam_crop",
+  "outputs": [
+    {
+      "item": "croptopia:yam"
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "croptopia"
+    }
+  ]
+}

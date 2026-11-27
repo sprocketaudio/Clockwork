@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "CGC",
+    " H ",
+    "CGC"
+  ],
+  "key": {
+    "C": "minecraft:copper_block",
+    "G": "clockwork_colonies:gear_assembly",
+    "H": "clockwork_colonies:reinforced_housing"
+  },
+  "result": {
+    "id": "clockwork_colonies:workplace_upgrade_kit_2"
+  }
+}

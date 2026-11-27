@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "FWF",
+    "CGC",
+    "LLL"
+  ],
+  "key": {
+    "F": "#minecraft:wooden_fences",
+    "W": "minecraft:wheat",
+    "C": "minecraft:copper_block",
+    "G": "clockwork_colonies:gear_assembly",
+    "L": "#minecraft:logs"
+  },
+  "result": {
+    "id": "clockwork_colonies:husbandry",
+    "count": 1
+  }
+}

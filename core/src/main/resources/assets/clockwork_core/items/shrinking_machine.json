@@ -1,0 +1,6 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "clockwork_core:block/shrinking_machine"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "input": "productivefarming:chard_seeds",
+  "plant": "productivefarming:chard",
+  "outputs": [
+    {
+      "item": "productivefarming:chard"
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "productivefarming"
+    }
+  ]
+}

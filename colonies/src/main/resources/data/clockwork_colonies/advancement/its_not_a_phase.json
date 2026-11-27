@@ -1,0 +1,23 @@
+{
+  "parent": "clockwork_colonies:an_honest_days_work",
+  "display": {
+    "icon": {
+      "id": "minecraft:compass"
+    },
+    "title": {
+      "translate": "advancements.clockwork_colonies.its_not_a_phase.title"
+    },
+    "description": {
+      "translate": "advancements.clockwork_colonies.its_not_a_phase.description"
+    },
+    "frame": "goal"
+  },
+  "criteria": {
+    "event": {
+      "trigger": "clockwork_core:colony_event",
+      "conditions": {
+        "event": "clockwork_core:its_not_a_phase"
+      }
+    }
+  }
+}

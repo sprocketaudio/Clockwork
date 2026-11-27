@@ -1,0 +1,23 @@
+{
+  "parent": "clockwork_colonies:small_beginnings",
+  "display": {
+    "icon": {
+      "id": "clockwork_core:miniature_statue"
+    },
+    "title": {
+      "translate": "advancements.clockwork_colonies.the_gangs_all_here.title"
+    },
+    "description": {
+      "translate": "advancements.clockwork_colonies.the_gangs_all_here.description"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "event": {
+      "trigger": "clockwork_core:colony_event",
+      "conditions": {
+        "event": "clockwork_core:the_gangs_all_here"
+      }
+    }
+  }
+}

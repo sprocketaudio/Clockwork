@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " I ",
+    "HSI",
+    " G "
+  ],
+  "key": {
+    "I": "minecraft:iron_ingot",
+    "H": "clockwork_colonies:reinforced_housing",
+    "S": "clockwork_colonies:drive_shaft",
+    "G": "clockwork_colonies:gear_assembly"
+  },
+  "result": {
+    "id": "clockwork_colonies:rotary_borer"
+  }
+}

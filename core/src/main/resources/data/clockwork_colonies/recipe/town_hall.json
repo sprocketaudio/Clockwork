@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "LBL",
+    "CTC",
+    "TTT"
+  ],
+  "key": {
+    "L": "#minecraft:logs",
+    "B": "minecraft:bell",
+    "C": "minecraft:copper_block",
+    "T": "minecraft:polished_tuff"
+  },
+  "result": {
+    "id": "clockwork_colonies:town_hall"
+  }
+}

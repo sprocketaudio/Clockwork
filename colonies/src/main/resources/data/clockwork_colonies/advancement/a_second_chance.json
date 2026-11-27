@@ -1,0 +1,10 @@
+{
+  "parent": "clockwork_colonies:honey_i_shrunk_the_golem",
+  "display": {
+    "icon": { "id": "clockwork_core:miniature_statue" },
+    "title": { "translate": "advancements.clockwork_colonies.a_second_chance.title" },
+    "description": { "translate": "advancements.clockwork_colonies.a_second_chance.description" },
+    "frame": "goal"
+  },
+  "criteria": { "event": { "trigger": "clockwork_core:colony_event", "conditions": { "event": "clockwork_core:a_second_chance" } } }
+}

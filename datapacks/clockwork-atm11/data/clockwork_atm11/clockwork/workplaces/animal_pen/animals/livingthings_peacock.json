@@ -1,0 +1,14 @@
+{
+  "entity": "livingthings:peacock",
+  "outputs": [
+    {
+      "item": "minecraft:feather"
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "livingthings"
+    }
+  ]
+}

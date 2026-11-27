@@ -1,0 +1,15 @@
+{
+  "input": "croptopia:cucumber_seed",
+  "plant": "croptopia:cucumber_crop",
+  "outputs": [
+    {
+      "item": "croptopia:cucumber"
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "croptopia"
+    }
+  ]
+}

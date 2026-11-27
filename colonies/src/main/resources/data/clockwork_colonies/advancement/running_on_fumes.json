@@ -1,0 +1,24 @@
+{
+  "parent": "clockwork_colonies:a_well_greased_machine",
+  "display": {
+    "icon": {
+      "id": "minecraft:charcoal"
+    },
+    "title": {
+      "translate": "advancements.clockwork_colonies.running_on_fumes.title"
+    },
+    "description": {
+      "translate": "advancements.clockwork_colonies.running_on_fumes.description"
+    },
+    "frame": "task",
+    "hidden": true
+  },
+  "criteria": {
+    "event": {
+      "trigger": "clockwork_core:colony_event",
+      "conditions": {
+        "event": "clockwork_core:running_on_fumes"
+      }
+    }
+  }
+}

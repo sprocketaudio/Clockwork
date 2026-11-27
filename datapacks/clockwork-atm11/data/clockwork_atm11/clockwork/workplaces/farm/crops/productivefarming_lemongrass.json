@@ -1,0 +1,15 @@
+{
+  "input": "productivefarming:lemongrass_seeds",
+  "plant": "productivefarming:lemongrass",
+  "outputs": [
+    {
+      "item": "productivefarming:lemongrass"
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "productivefarming"
+    }
+  ]
+}

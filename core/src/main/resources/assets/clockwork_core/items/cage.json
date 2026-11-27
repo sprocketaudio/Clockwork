@@ -1,0 +1,48 @@
+{
+  "model": {
+    "type": "minecraft:select",
+    "property": "minecraft:display_context",
+    "cases": [
+      {
+        "when": [
+          "firstperson_righthand",
+          "firstperson_lefthand",
+          "thirdperson_righthand",
+          "thirdperson_lefthand"
+        ],
+        "model": {
+          "type": "minecraft:composite",
+          "models": [
+            {
+              "type": "minecraft:special",
+              "base": "clockwork_core:item/cage_in_hand",
+              "model": {
+                "type": "clockwork_core:caged_animal"
+              }
+            },
+            {
+              "type": "minecraft:model",
+              "model": "clockwork_core:item/cage_in_hand"
+            }
+          ]
+        }
+      }
+    ],
+    "fallback": {
+      "type": "minecraft:composite",
+      "models": [
+        {
+          "type": "minecraft:special",
+          "base": "clockwork_core:item/caged_animal",
+          "model": {
+            "type": "clockwork_core:caged_animal"
+          }
+        },
+        {
+          "type": "minecraft:model",
+          "model": "clockwork_core:item/cage"
+        }
+      ]
+    }
+  }
+}

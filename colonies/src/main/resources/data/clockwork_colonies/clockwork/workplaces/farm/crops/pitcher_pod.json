@@ -1,0 +1,9 @@
+{
+  "input": "minecraft:pitcher_pod",
+  "outputs": [
+    {
+      "item": "minecraft:pitcher_plant",
+      "weight": 100
+    }
+  ]
+}

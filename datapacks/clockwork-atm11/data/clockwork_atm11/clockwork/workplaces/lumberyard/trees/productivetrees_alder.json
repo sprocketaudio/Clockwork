@@ -1,0 +1,22 @@
+{
+  "input": "productivetrees:alder_sapling",
+  "tree": {
+    "log": "productivetrees:alder_log",
+    "leaves": "productivetrees:alder_leaves"
+  },
+  "outputs": [
+    {
+      "item": "productivetrees:alder_log",
+      "weight": 4
+    },
+    {
+      "item": "productivetrees:alder_sapling"
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "productivetrees"
+    }
+  ]
+}

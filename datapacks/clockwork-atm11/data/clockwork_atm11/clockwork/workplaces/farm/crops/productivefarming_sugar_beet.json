@@ -1,0 +1,15 @@
+{
+  "input": "productivefarming:sugar_beet_seeds",
+  "plant": "productivefarming:sugar_beet",
+  "outputs": [
+    {
+      "item": "productivefarming:sugar_beet"
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "productivefarming"
+    }
+  ]
+}

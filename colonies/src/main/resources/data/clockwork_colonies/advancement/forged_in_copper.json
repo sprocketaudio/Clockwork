@@ -1,0 +1,10 @@
+{
+  "parent": "clockwork_colonies:industrial_revolution",
+  "display": {
+    "icon": { "id": "minecraft:copper_ingot" },
+    "title": { "translate": "advancements.clockwork_colonies.forged_in_copper.title" },
+    "description": { "translate": "advancements.clockwork_colonies.forged_in_copper.description" },
+    "frame": "task"
+  },
+  "criteria": { "event": { "trigger": "clockwork_core:colony_event", "conditions": { "event": "clockwork_colonies:forged_in_copper" } } }
+}
