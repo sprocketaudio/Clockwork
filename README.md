@@ -663,7 +663,6 @@ Buildings remain limited to Levels 1 through 3.
 
 - [Clockwork: Core](https://www.curseforge.com/minecraft/mc-mods/clockwork-core)
 - [Clockwork: Colonies](https://www.curseforge.com/minecraft/mc-mods/clockwork-colonies)
-- [GitHub Repository](https://github.com/sprocketaudio/Clockwork)
 - [Bug Reports and Feature Requests](https://github.com/sprocketaudio/Clockwork/issues)
 
 When reporting an issue, please include your Minecraft, NeoForge and Clockwork versions, along with any relevant logs and steps to reproduce the problem.
