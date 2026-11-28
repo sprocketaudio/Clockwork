@@ -1,86 +1,98 @@
 # Clockwork
 
-Clockwork is a series of Minecraft mods built around miniature copper golems and automated colonies.
+Clockwork brings miniature copper golems and automated colonies to Minecraft.
 
-It currently consists of two mods.
+The project currently consists of two mods:
 
 - **[Clockwork: Core](https://www.curseforge.com/minecraft/mc-mods/clockwork-core)** provides miniature copper golems, the Shrinking Machine, Town Halls and shared systems.
 - **[Clockwork: Colonies](https://www.curseforge.com/minecraft/mc-mods/clockwork-colonies)** adds automated resource production, workplaces, hauling, warehouses, trading and colony progression.
 
 Colonies requires the matching version of Core.
 
-**Minecraft 26.1.2 | NeoForge 26.1.2.129 or later**
+**Minecraft 26.1.2 | NeoForge**
 
 ## In-game guide
 
-Clockwork includes a built-in guide covering its gameplay mechanics.
+Clockwork includes a built-in guide covering its gameplay mechanics, workplaces and progression.
 
-Press **Ctrl+G** at any time in-game to open it. Hover over a Clockwork item and press the same shortcut to jump to its relevant section.
+Press **Ctrl+G** at any time while playing to open the guide. You can also hover over a Clockwork item and use the shortcut to open its relevant section.
 
-The shortcut can be changed in Minecraft's Controls settings.
-
-Recipes are available through JEI, and Jade provides information about golems and workplaces.
+The keybinding can be changed in Minecraft's Controls settings.
 
 ---
 
 # Datapack Customisation
 
-Clockwork: Colonies supports datapacks for customising resource production, workplace upgrades and trading.
+Clockwork: Colonies uses datapacks to define resource production, mining weights, supported crops and trees, animal products, Forge processing, workplace upgrades and trade values.
 
-You can add support for other mods, change resource weights, adjust production bonuses or replace the default outputs entirely.
-
-These changes do not require modifying the Clockwork JAR.
+This allows players and modpack creators to add support for other mods or rebalance existing content without modifying Clockwork's JAR files.
 
 ## Creating a datapack
 
-Create a folder inside your world's `datapacks` directory.
-
-For example:
+Create a folder inside your world's `datapacks` directory:
 
 ```text
 world/
 └── datapacks/
-    └── clockwork-tweaks/
+    └── clockwork-custom/
         ├── pack.mcmeta
         └── data/
-            └── example/
+            └── mypack/
                 └── clockwork/
                     └── workplaces/
 ```
 
-For Minecraft 26.1.2, use this `pack.mcmeta`:
+Example `pack.mcmeta` for Minecraft 26.1.2:
 
 ```json
 {
   "pack": {
-    "description": "Clockwork Customisation",
+    "description": "Custom Clockwork Production",
     "min_format": [101, 1],
     "max_format": [101, 1]
   }
 }
 ```
 
-Replace `example` with your own namespace, usually your modpack's name.
+You can use any suitable namespace, such as `mypack` or your modpack's name.
 
-Run `/reload` after adding or changing datapack files. You can use `/datapack list` to check that Minecraft has loaded the pack.
+Enable the datapack in your world, then use `/reload` after making changes. Run `/datapack list` to check that it is loaded.
 
-### Adding and replacing definitions
+## How namespaces and overrides work
 
-Clockwork reads definitions from every active datapack namespace.
+Every datapack definition has a resource location made up of its **namespace and file path**.
 
-- **Add a new file** under your own namespace to extend the available content.
-- **Replace an existing file** using the same namespace and path as the bundled definition. A higher-priority datapack replaces the original file.
-- **Remove an output** by replacing the relevant file with a version that no longer includes it.
+For example:
 
-You can find the default definitions in the Colonies JAR under:
+```text
+data/clockwork_colonies/clockwork/workplaces/mine/outputs/rotary_borer.json
+```
+
+and:
+
+```text
+data/mypack/clockwork/workplaces/mine/outputs/rotary_borer.json
+```
+
+are two separate resources, even though their filenames are identical.
+
+In categories that support multiple definitions, this allows you to extend Clockwork's existing content without replacing the original file.
+
+To replace a bundled definition, use its **exact original namespace and path** in a higher-priority datapack.
+
+There is one important distinction:
+
+**Separate files do not always mean separate gameplay entries.** Some categories combine definitions, while others require each input item, animal species or settings ID to be unique.
+
+The sections below explain how each category behaves.
+
+You can inspect Clockwork's existing definitions inside the Colonies JAR under:
 
 ```text
 data/clockwork_colonies/clockwork/
 ```
 
-These are useful starting points for creating your own definitions.
-
-When adding support for an optional mod, use NeoForge load conditions so the definitions only load when that mod is installed.
+These are useful references when adding or changing content.
 
 ## Mining
 
@@ -90,7 +102,7 @@ Mining definitions are stored in:
 data/<namespace>/clockwork/workplaces/mine/outputs/
 ```
 
-The default Mine uses four files:
+Clockwork includes four default definitions:
 
 | File | Machinery |
 |---|---|
@@ -99,9 +111,13 @@ The default Mine uses four files:
 | `percussion_drill.json` | Percussion Drill |
 | `precision_core_drill.json` | Precision Core Drill |
 
-The starter mining pool must be defined as `clockwork_colonies:basic`. Other files use a `machine` field to specify the required equipment.
+### Adding modded ores
 
-### Example mining definition
+To add more materials to the Rotary Borer, create:
+
+```text
+data/mypack/clockwork/workplaces/mine/outputs/rotary_borer.json
+```
 
 ```json
 {
@@ -121,46 +137,80 @@ The starter mining pool must be defined as `clockwork_colonies:basic`. Other fil
 }
 ```
 
-Save this as:
+Because this uses the `mypack` namespace, it does not replace Clockwork's original `rotary_borer.json`.
+
+Both definitions are loaded and their materials are combined.
+
+The same approach works for the Percussion Drill and Precision Core Drill. Set `machine` to the appropriate Clockwork equipment item ID.
+
+The filename itself does not determine the machinery. The `machine` field does.
+
+### Replacing existing outputs
+
+To change or remove the default Rotary Borer materials, override:
 
 ```text
-data/example/clockwork/workplaces/mine/outputs/extra_metals.json
+data/clockwork_colonies/clockwork/workplaces/mine/outputs/rotary_borer.json
 ```
 
-**Mining fields**
+Your datapack must have higher priority than the bundled definition.
 
-| Field | Purpose |
+This replaces the original file rather than extending it.
+
+### Starter mining outputs
+
+The starter mining pool is a special case.
+
+Its resource ID must be:
+
+```text
+clockwork_colonies:basic
+```
+
+To change the materials available without machinery, override:
+
+```text
+data/clockwork_colonies/clockwork/workplaces/mine/outputs/basic.json
+```
+
+Do not create `mypack:basic` to extend the starter pool. Only the original `clockwork_colonies:basic` definition is used for that purpose.
+
+### Mining fields
+
+| Field | Description |
 |---|---|
-| `machine` | Item ID of the required mining equipment |
+| `machine` | Required machinery item ID. Omitted for `basic.json` |
 | `item` | Item produced by the Mine |
-| `weight` | Relative chance of producing the item, from 1 to 64 |
-| `requires_tool_for` | Block used to determine the required pickaxe |
+| `weight` | Relative selection weight, from 1 to 64 |
+| `requires_tool_for` | Block used to check the required pickaxe |
 
-Higher weights make an item more likely to be selected.
+### How mining weights work
 
-For example, weights of 4 and 2 mean the first material is twice as likely to be selected as the second when both are eligible.
+Higher weights make a material more likely to be selected.
 
-The probabilities depend on the complete active output pool, installed machinery, tool requirements and Production Focus.
+For example, if two eligible materials have weights of 4 and 2, the first is twice as likely to be produced.
 
-If an item appears in multiple active mining definitions, Clockwork uses its highest active weight.
+Actual probabilities depend on the complete available pool, installed machinery, pickaxe requirements and Production Focus.
 
-**Balancing modded ores**
+If the same item is provided by multiple active mining definitions, Clockwork uses the highest applicable weight.
 
-Use the mod's actual world generation and progression when choosing weights. An item tag alone does not indicate how rare a resource should be.
+When adding modded ores, consider their actual world generation, rarity, mining requirements and progression.
 
-Consider its normal availability, required mining tier, dimension restrictions and how useful it is.
-
-Clockwork does not automatically assign rarity to unfamiliar materials.
+Clockwork does not automatically determine how rare an unfamiliar resource should be.
 
 ## Quarry
 
-Quarry outputs are defined in:
+Quarry definitions are stored in:
 
 ```text
 data/<namespace>/clockwork/workplaces/quarry/outputs/
 ```
 
-Example:
+To add modded materials, create:
+
+```text
+data/mypack/clockwork/workplaces/quarry/outputs/default.json
+```
 
 ```json
 {
@@ -176,17 +226,26 @@ Example:
 }
 ```
 
-Each output specifies the item to produce and can optionally specify a block to check for tool requirements.
+The different namespace means this file is separate from Clockwork's bundled `default.json`.
 
-Unlike Mining, the Quarry cycles through eligible outputs rather than using weighted random selection.
+Quarry outputs are combined with the loaded default list.
 
-To replace the default Quarry output list, override:
+Unlike Mining, the Quarry uses an ordered selection of eligible materials rather than weighted random selection.
+
+### Quarry fields
+
+| Field | Description |
+|---|---|
+| `item` | Item produced by the Quarry |
+| `requires_tool_for` | Optional block used to check tool requirements |
+
+For block items, Clockwork can normally use the item's associated block automatically.
+
+To replace the original Quarry outputs, override:
 
 ```text
 data/clockwork_colonies/clockwork/workplaces/quarry/outputs/default.json
 ```
-
-The Quarry interface and JEI use the loaded definitions.
 
 ## Farming
 
@@ -196,7 +255,13 @@ Crop definitions are stored in:
 data/<namespace>/clockwork/workplaces/farm/crops/
 ```
 
-Example:
+### Adding a crop
+
+For example, create:
+
+```text
+data/mypack/clockwork/workplaces/farm/crops/tomato_seeds.json
+```
 
 ```json
 {
@@ -214,11 +279,15 @@ Example:
 }
 ```
 
-`input` is the seed or crop item supplied to the Farm.
+The `input` specifies the seed or crop item supplied to the Farm.
 
-`outputs` defines the items produced, with relative weights determining how often each appears.
+The `outputs` list specifies what can be harvested.
 
-The Farm normally detects the planting block from its input item. If the item uses a separate block or custom planting behaviour, specify it explicitly:
+Weights are relative selection probabilities, not guaranteed quantities. They range from 1 to 10,000 and default to 1.
+
+Clockwork normally determines the crop block from the planting item.
+
+For mods that use a separate block or custom planting behaviour, specify it explicitly:
 
 ```json
 {
@@ -232,9 +301,23 @@ The Farm normally detects the planting block from its input item. If the item us
 }
 ```
 
-Each planting definition must have a unique input item.
+### Extending or replacing crops
 
-Crop output weights can range from 1 to 10,000. If omitted, the weight defaults to 1.
+You can use any filename under your own namespace to add a new crop. Keeping filenames consistent with the planting item makes datapacks easier to maintain.
+
+**Each planting input must be unique.**
+
+Using a different namespace does not make it safe to define the same seed twice.
+
+For example, adding another definition for `minecraft:wheat_seeds` under `mypack` is not the correct way to change wheat production.
+
+Instead, replace Clockwork's original definition:
+
+```text
+data/clockwork_colonies/clockwork/workplaces/farm/crops/wheat_seeds.json
+```
+
+This avoids conflicting definitions for the same input item.
 
 ## Lumberyard
 
@@ -244,7 +327,13 @@ Tree definitions are stored in:
 data/<namespace>/clockwork/workplaces/lumberyard/trees/
 ```
 
-Example:
+### Adding a tree
+
+For example:
+
+```text
+data/mypack/clockwork/workplaces/lumberyard/trees/plum_sapling.json
+```
 
 ```json
 {
@@ -270,42 +359,82 @@ Example:
 }
 ```
 
-The Lumberyard uses the supplied sapling, log and leaves to represent the growing tree.
+### Tree fields
 
-Outputs can include logs, saplings, sticks, fruit and other suitable drops.
+| Field | Description |
+|---|---|
+| `input` | Sapling or planting item |
+| `plant` | Optional explicit planting block |
+| `tree.log` | Log block used for the miniature tree |
+| `tree.leaves` | Leaves block used for the miniature tree |
+| `outputs` | Possible harvested items and their weights |
 
-As with crops, use `plant` if the sapling's planting block cannot be determined automatically.
+The Lumberyard can produce logs, saplings, fruit and other configured drops.
 
-Players must still obtain and supply the relevant sapling before the Lumberyard can grow it.
+As with Farming, **each planting input must be unique**.
+
+To change an existing supported tree, replace its original definition using the same namespace and path.
+
+For example:
+
+```text
+data/clockwork_colonies/clockwork/workplaces/lumberyard/trees/oak_sapling.json
+```
+
+Adding a new tree under your own namespace is fine, provided it uses a different planting input.
+
+Players must still obtain and supply the relevant sapling.
 
 ## Forge
 
-Forge processing definitions are stored in:
+Forge definitions are stored in:
 
 ```text
 data/<namespace>/clockwork/workplaces/forge/processing/
 ```
 
-Example:
+### Adding a processing recipe
+
+For example:
+
+```text
+data/mypack/clockwork/workplaces/forge/processing/raw_tin.json
+```
 
 ```json
 {
-  "input": "minecraft:raw_iron",
-  "recipe": "minecraft:iron_ingot_from_smelting_raw_iron"
+  "input": "examplemod:raw_tin",
+  "recipe": "examplemod:tin_ingot_from_smelting_raw_tin"
 }
 ```
 
-`input` identifies the material accepted by the Forge.
+The `input` specifies what the Forge accepts.
 
-`recipe` references an existing Minecraft smelting or blasting recipe. Clockwork reads the recipe's actual output and cooking time.
+The `recipe` references an existing Minecraft smelting or blasting recipe.
 
-This means a Forge definition does not need to copy the recipe's ingredients, output quantities or cooking duration.
+Clockwork uses the referenced recipe's output and processing time. You do not need to duplicate those values in the datapack.
 
-The referenced recipe must exist and accept the configured input.
+The recipe must exist and accept the configured input.
 
-Inputs recognised as ores or raw materials through the relevant item tags receive the Forge's level-based yield bonus.
+Forge inputs recognised through the common ore or raw-material tags receive the normal level-based yield bonus.
 
-Avoid defining the same Forge input in multiple files. Conflicting definitions for an input are skipped.
+### Extending or replacing Forge processing
+
+You can add new Forge inputs under your own namespace.
+
+However, **each Forge input must have only one active definition**.
+
+If two separate definitions specify the same input item, Clockwork skips the conflicting input.
+
+To change an existing Forge recipe, replace its original file using the exact namespace and path.
+
+For example:
+
+```text
+data/clockwork_colonies/clockwork/workplaces/forge/processing/raw_iron.json
+```
+
+Do not create a second `raw_iron.json` under another namespace if your intention is to override vanilla raw iron processing.
 
 ## Animal Pen
 
@@ -315,7 +444,13 @@ Animal production definitions are stored in:
 data/<namespace>/clockwork/workplaces/animal_pen/animals/
 ```
 
-Example:
+### Adding an animal
+
+For example:
+
+```text
+data/mypack/clockwork/workplaces/animal_pen/animals/alpaca.json
+```
 
 ```json
 {
@@ -329,13 +464,17 @@ Example:
 }
 ```
 
-`entity` is the animal's registered entity ID.
+The `entity` field identifies the animal species.
 
-`outputs` lists the items the Animal Pen can produce and their relative weights.
+The `outputs` list defines the items the Animal Pen can produce and their relative weights.
 
 Weights range from 1 to 1,000 and default to 1.
 
-An animal also needs to be permitted for capture through Core's entity tag:
+### Allowing animals in Cages
+
+Adding Animal Pen production does not automatically make an animal capturable.
+
+Compatible animals must also be permitted through Core's entity tag:
 
 ```text
 data/clockwork_core/tags/entity_type/cage_animals.json
@@ -352,19 +491,31 @@ Example:
 }
 ```
 
-The Cage supports compatible passive animals using Minecraft's `Animal` entity system.
+The Cage supports compatible animals using Minecraft's `Animal` entity system and their registered renderers.
 
-Some modded animals have additional appearance data or unusual mechanics that may need dedicated compatibility support.
+Some modded animals may need additional compatibility support for unusual appearance or behaviour.
+
+### Extending or replacing animal definitions
+
+New species can be added under your own namespace.
+
+**Each animal species must have only one active production definition.**
+
+If two files define the same entity, they conflict even if the files have different namespaces.
+
+To modify an existing animal's outputs, replace the original file at its exact resource path instead of adding another definition for the same species.
+
+Animal output definitions also support `color_wool` for colour-aware sheep wool production.
 
 ## Production Bonuses
 
-Workplace boosts are configured in:
+Production bonuses are controlled by a fixed settings file:
 
 ```text
 data/clockwork_colonies/clockwork/workplaces/settings/production.json
 ```
 
-Current defaults:
+The default values are:
 
 ```json
 {
@@ -386,25 +537,39 @@ Current defaults:
 }
 ```
 
-`active_ticks` controls how long a timed boost lasts during active production.
+`active_ticks` controls the duration of a timed production bonus.
 
-`speed_percent` controls the strength of the boost.
+`speed_percent` determines the strength of the bonus.
 
-Blaze Powder applies to individual Forge batches rather than using an active-duration timer.
+Blaze Powder applies to individual Forge batches rather than using a timed duration.
 
-Replace this file at the same path to change the defaults.
+### Changing production bonuses
+
+This is a **fixed settings resource**, not a collection of additional definitions.
+
+To change it, override the original path:
+
+```text
+data/clockwork_colonies/clockwork/workplaces/settings/production.json
+```
+
+Creating `data/mypack/clockwork/workplaces/settings/production.json` does not override the built-in production settings.
 
 ## Workplace Upgrades
 
-Workplace XP requirements are configured in:
+Workplace XP requirements are stored in:
 
 ```text
 data/clockwork_colonies/clockwork/workplaces/upgrades/
 ```
 
-Each workplace has its own file.
+Each workplace has its own settings file.
 
 For example, the Mine uses:
+
+```text
+data/clockwork_colonies/clockwork/workplaces/upgrades/mine.json
+```
 
 ```json
 {
@@ -413,27 +578,41 @@ For example, the Mine uses:
 }
 ```
 
-Both values represent the XP required for the corresponding workplace upgrade.
+These values control the XP requirements for reaching Levels 2 and 3.
 
-The files cover the Mine, Quarry, Farm, Lumberyard, Forge, Animal Pen, Warehouse and Repair Station.
+Available settings cover the Mine, Quarry, Farm, Lumberyard, Forge, Animal Pen, Warehouse and Repair Station.
 
-Replace individual files to adjust their progression independently.
+### Changing upgrade requirements
+
+Override the relevant file using its original namespace and filename.
+
+For example, to rebalance the Farm:
+
+```text
+data/clockwork_colonies/clockwork/workplaces/upgrades/farm.json
+```
+
+These are settings identified by their specific resource IDs. Adding another `farm.json` under a different namespace does not change the original Farm's upgrade requirements.
 
 ## Trading
 
-Trade values are defined per item:
+Trade prices are stored in:
 
 ```text
 data/<item_namespace>/clockwork/trade/values/<item_path>.json
 ```
 
-For example, the price of a vanilla diamond is controlled by:
+**Unlike most production definitions, the trade price file's resource ID identifies the item being priced.**
+
+This means the namespace must match the item's namespace.
+
+### Changing a vanilla trade price
+
+For example, to set diamonds to 8 credits:
 
 ```text
 data/minecraft/clockwork/trade/values/diamond.json
 ```
-
-With the contents:
 
 ```json
 {
@@ -441,104 +620,197 @@ With the contents:
 }
 ```
 
-Trade values are measured in credits per item.
+### Adding a modded trade price
 
-Values can range from 0 to 10,000.
+To give `examplemod:tin_ingot` a value of 3 credits, create:
 
-- `0` prevents the item from being traded.
-- Unpriced ordinary products default to 1 credit.
+```text
+data/examplemod/clockwork/trade/values/tin_ingot.json
+```
+
+```json
+{
+  "credits": 3
+}
+```
+
+Even if your datapack is called `mypack`, the file must use the `examplemod` namespace because that is the namespace of the item.
+
+For instance:
+
+```text
+data/mypack/clockwork/trade/values/tin_ingot.json
+```
+
+would define a price for `mypack:tin_ingot`, not `examplemod:tin_ingot`.
+
+### Trade values
+
+Trade prices range from 0 to 10,000 credits.
+
+- `0` disables trading for that item.
+- Products without an explicit price normally default to 1 credit.
 - Unpriced Forge outputs receive a calculated value based on their configured inputs.
 
-Only items recognised as Clockwork workplace products are eligible for trading. Giving an unrelated item a price does not automatically make it exportable.
+Only recognised workplace products can be traded.
 
-Trade prices can be overridden without changing the production definitions.
+Adding a price to an unrelated item does not automatically make it eligible for export.
+
+To change an existing item's value, override the exact file corresponding to that item's ID.
 
 ### Colony expansion limits
 
-The Colonies server configuration file is:
+Purchased colony expansion limits are controlled separately through the server configuration:
 
 ```text
 clockwork-trade-server.toml
 ```
 
-It controls the maximum territory size and worker capacity available through purchased colony expansions.
+The default maximums are:
 
-The current defaults are:
+| Setting | Default |
+|---|---:|
+| Maximum territory side length | 27 blocks |
+| Maximum worker capacity | 24 golems |
 
-- Maximum territory side length of 27 blocks.
-- Maximum worker capacity of 24 golems.
+These limits apply to future expansion purchases.
 
-The limits apply to future purchases.
+The TOML file is a server configuration, not a datapack definition.
 
 ## Settlement Salvage
 
-Loot from dismantling generated Clockwork buildings uses the standard loot tables in:
+Generated Clockwork buildings use standard Minecraft loot tables for salvage.
+
+These are stored under:
 
 ```text
 data/clockwork_colonies/loot_table/salvage/
 ```
 
-Each supported building has its own salvage table.
+Each supported building has its own loot table.
 
-These can be replaced using ordinary Minecraft datapack overrides.
+To change the salvage materials, override the relevant table using the exact original namespace and path.
 
-## Checking Your Datapack
+Standard Minecraft loot table rules apply.
 
-After installing or changing a datapack, run `/reload`.
+## Optional Mod Compatibility
 
-Check the relevant workplace in-game to confirm the new resources are available.
+Clockwork can support modded ores, crops, trees, animals and processing recipes through datapacks.
 
-JEI, Production Focus, the in-game guide and Colony Trade should reflect the loaded production definitions.
+When creating compatibility definitions, use IDs from the specific mod versions your pack includes.
 
-If a definition does not load, check the game log for errors involving missing items, recipes, invalid JSON or conflicting definitions.
+Pay particular attention to mining weights and progression. Unlike crops and trees, Mining generates resources without requiring the player to obtain the original material first.
 
-For modded content, make sure the required mod is installed and that its item, block and entity IDs match the version you're using.
+For optional mods, use NeoForge datapack load conditions so the definitions are only loaded when their dependencies are present.
+
+Do not rely on the presence of generic item tags to determine resource rarity or mining tier.
+
+Datapacks can be packaged with a modpack or installed into individual worlds. They do not require a separate Clockwork code build.
+
+## Troubleshooting Datapacks
+
+If a resource does not appear in-game:
+
+1. Confirm the datapack is enabled with `/datapack list` and run `/reload`.
+2. Check the namespace and directory structure.
+3. Verify that the configured item, block, entity and recipe IDs exist.
+4. Check the game log for invalid JSON or rejected definitions.
+5. Check for duplicate Farm inputs, tree saplings, Forge inputs or Animal Pen species.
+6. For Mining, make sure the relevant machinery is installed and the supplied pickaxe meets the material's requirements.
+7. Check whether Production Focus is restricting the available outputs.
+
+JEI and the relevant workplace menus use the loaded production data, so they are useful for confirming that a definition has been recognised.
 
 ---
 
 # Admin Commands
 
-Clockwork includes commands for inspecting colonies, diagnosing workers and testing building upgrades.
+Clockwork includes several commands for managing and diagnosing colonies.
 
-All commands require operator permissions.
+These commands require administrator permissions.
 
 | Command | Description |
 |---|---|
-| `/clockwork colony info` | Inspect your colony's Town Hall, territory, population, golems and workplaces |
+| `/clockwork colony info` | Show your Town Hall, territory, population, golems and workplaces |
 | `/clockwork colony info <player>` | Inspect another player's colony |
-| `/clockwork golems` | List your recorded golems and their statuses |
-| `/clockwork golems <player>` | List another player's golems |
-| `/clockwork golem inspect` | Inspect the golem or statue you're looking at |
-| `/clockwork debug` | Toggle a 30-second diagnostic trace for the golem you're looking at |
-| `/clockwork debug off` | Stop the current diagnostic trace |
+| `/clockwork golems` | List your recorded golems and their current statuses |
+| `/clockwork golems <player>` | List another player's recorded golems |
+| `/clockwork golem inspect` | Inspect the miniature golem or statue you're looking at |
+| `/clockwork debug` | Start or stop a 30-second trace of the golem you're looking at |
+| `/clockwork debug off` | Stop your active diagnostic trace |
 | `/clockwork upgrade` | Upgrade the Clockwork building you're looking at by one level |
 | `/clockwork downgrade` | Downgrade the Clockwork building you're looking at by one level |
 
-The upgrade and downgrade commands are intended for testing and administration. They bypass normal upgrade costs and progression requirements.
+### Colony information
 
-Building levels remain limited to Levels 1 through 3.
+`/clockwork colony info` displays the colony's Town Hall location, level, territory and population, along with its registered golems and workplaces.
 
-The inspection and debug commands are useful for investigating stuck workers, blocked routes, interrupted deliveries and other colony problems.
+Adding a player's name allows administrators to inspect another player's colony.
 
-Commands that target a player can also be used from the server console by supplying an online player's name.
+### Golem records
+
+`/clockwork golems` lists recorded golems and their statuses.
+
+Records remain available even when the associated Town Hall has been removed.
+
+### Inspecting golems
+
+Look directly at a miniature golem or statue and run:
+
+```mcfunction
+/clockwork golem inspect
+```
+
+For living workers, the diagnostic information includes their assignment, current activity, destination, path, cargo and reported warnings.
+
+This is particularly useful for investigating idle workers, blocked deliveries or unexpected behaviour.
+
+### Debug tracing
+
+Look at a living golem and run:
+
+```mcfunction
+/clockwork debug
+```
+
+Clockwork reports changes in the worker's behaviour for up to 30 seconds.
+
+Run the command again or use:
+
+```mcfunction
+/clockwork debug off
+```
+
+to stop tracing.
+
+Only the administrator who started the trace receives its messages.
+
+### Building upgrades and downgrades
+
+Look directly at a Clockwork building and run:
+
+```mcfunction
+/clockwork upgrade
+```
+
+or:
+
+```mcfunction
+/clockwork downgrade
+```
+
+These commands change the building level without requiring the normal upgrade materials or XP.
+
+They are intended for testing, administration and troubleshooting.
+
+Buildings remain limited to Levels 1 through 3.
 
 ---
 
-# Compatibility
-
-Clockwork supports additional modded materials through datapacks.
-
-Compatibility definitions can add modded ores, crops, trees, Forge recipes and passive animals while preserving their normal item and recipe IDs.
-
-Pack makers can provide their own definitions or override existing ones to suit their progression and balance.
-
-Optional compatibility datapacks, such as the ATM11 support pack, must be installed separately unless they are included with the modpack.
-
 # Downloads and Support
 
-- [Clockwork: Core on CurseForge](https://www.curseforge.com/minecraft/mc-mods/clockwork-core)
-- [Clockwork: Colonies on CurseForge](https://www.curseforge.com/minecraft/mc-mods/clockwork-colonies)
-- [GitHub repository](https://github.com/sprocketaudio/Clockwork)
-- [Report a bug](https://github.com/sprocketaudio/Clockwork/issues)
+- [Clockwork: Core](https://www.curseforge.com/minecraft/mc-mods/clockwork-core)
+- [Clockwork: Colonies](https://www.curseforge.com/minecraft/mc-mods/clockwork-colonies)
+- [Bug Reports and Feature Requests](https://github.com/sprocketaudio/Clockwork/issues)
 
-When reporting an issue, include the Minecraft version, NeoForge version, installed Clockwork versions and steps to reproduce it. Logs are particularly useful for crashes and broken automation.
+When reporting a problem, please include your Minecraft, NeoForge and Clockwork versions, together with any relevant logs and steps to reproduce the issue.
