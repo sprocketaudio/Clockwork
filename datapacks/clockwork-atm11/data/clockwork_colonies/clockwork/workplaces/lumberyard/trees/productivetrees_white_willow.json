@@ -1,0 +1,16 @@
+{
+  "input": "productivetrees:white_willow_sapling",
+  "tree": {
+    "log": "productivetrees:white_willow_log",
+    "leaves": "productivetrees:white_willow_leaves"
+  },
+  "outputs": [
+    {
+      "item": "productivetrees:white_willow_log",
+      "weight": 4
+    },
+    {
+      "item": "productivetrees:white_willow_sapling"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "input": "productivefarming:cauliflower_seeds",
+  "plant": "productivefarming:cauliflower",
+  "outputs": [
+    {
+      "item": "productivefarming:cauliflower",
+      "weight": 4
+    },
+    {
+      "item": "productivefarming:cauliflower_seeds"
+    }
+  ]
+}

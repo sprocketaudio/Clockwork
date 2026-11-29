@@ -1,0 +1,16 @@
+{
+  "input": "productivetrees:teak_sapling",
+  "tree": {
+    "log": "productivetrees:teak_log",
+    "leaves": "productivetrees:teak_leaves"
+  },
+  "outputs": [
+    {
+      "item": "productivetrees:teak_log",
+      "weight": 4
+    },
+    {
+      "item": "productivetrees:teak_sapling"
+    }
+  ]
+}

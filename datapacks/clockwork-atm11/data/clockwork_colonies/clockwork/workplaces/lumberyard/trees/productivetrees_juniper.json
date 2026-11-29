@@ -1,0 +1,20 @@
+{
+  "input": "productivetrees:juniper_sapling",
+  "tree": {
+    "log": "productivetrees:juniper_log",
+    "leaves": "productivetrees:juniper_leaves"
+  },
+  "outputs": [
+    {
+      "item": "productivetrees:juniper_log",
+      "weight": 4
+    },
+    {
+      "item": "productivetrees:juniper_berry",
+      "weight": 2
+    },
+    {
+      "item": "productivetrees:juniper_sapling"
+    }
+  ]
+}

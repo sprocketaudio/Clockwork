@@ -9,11 +9,9 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.resources.FileToIdConverter;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.packs.resources.ResourceManager;
-import net.minecraft.server.packs.resources.SimpleJsonResourceReloadListener;
 import net.minecraft.server.packs.resources.SimplePreparableReloadListener;
 import net.minecraft.util.RandomSource;
 import net.minecraft.util.profiling.ProfilerFiller;
@@ -26,7 +24,6 @@ import net.sprocketgames.clockwork.core.animal.AnimalData;
 
 final class HusbandryCatalog {
     private static final ListenerKey<Loader> KEY = ListenerKey.create(ClockworkColonies.id("husbandry"));
-    private static final FileToIdConverter ANIMALS = FileToIdConverter.json(ClockworkColonies.WORKPLACE_DATA + "animal_pen/animals");
     private final Map<Identifier, List<Output>> species;
     private HusbandryCatalog(Map<Identifier, List<Output>> species) {
         this.species = Map.copyOf(species);
@@ -115,8 +112,7 @@ final class HusbandryCatalog {
 
         @Override
         protected HusbandryCatalog prepare(ResourceManager manager, ProfilerFiller profiler) {
-            Map<Identifier, AnimalOutputs> definitions = new HashMap<>();
-            SimpleJsonResourceReloadListener.scanDirectory(manager, ANIMALS, makeConditionalOps(), AnimalOutputs.CODEC, definitions);
+            var definitions = WorkplaceDefinitions.load(manager, "animal_pen/animals", makeConditionalOps(), AnimalOutputs.CODEC);
             Map<Identifier, List<Output>> animals = new HashMap<>();
             definitions.entrySet().stream().sorted(Map.Entry.comparingByKey()).forEach(entry -> {
                 var definition = entry.getValue();

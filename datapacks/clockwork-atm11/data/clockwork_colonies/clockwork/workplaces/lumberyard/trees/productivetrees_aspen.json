@@ -1,0 +1,16 @@
+{
+  "input": "productivetrees:aspen_sapling",
+  "tree": {
+    "log": "productivetrees:aspen_log",
+    "leaves": "productivetrees:aspen_leaves"
+  },
+  "outputs": [
+    {
+      "item": "productivetrees:aspen_log",
+      "weight": 4
+    },
+    {
+      "item": "productivetrees:aspen_sapling"
+    }
+  ]
+}

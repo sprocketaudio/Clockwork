@@ -1,0 +1,13 @@
+{
+  "input": "productivefarming:flax_seeds",
+  "plant": "productivefarming:flax",
+  "outputs": [
+    {
+      "item": "productivefarming:flax",
+      "weight": 4
+    },
+    {
+      "item": "productivefarming:flax_seeds"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "input": "aether_ii:greatroot_sapling",
+  "tree": {
+    "log": "aether_ii:greatroot_log",
+    "leaves": "aether_ii:greatroot_leaves"
+  },
+  "outputs": [
+    {
+      "item": "aether_ii:greatroot_log",
+      "weight": 4
+    },
+    {
+      "item": "aether_ii:greatroot_sapling"
+    }
+  ]
+}

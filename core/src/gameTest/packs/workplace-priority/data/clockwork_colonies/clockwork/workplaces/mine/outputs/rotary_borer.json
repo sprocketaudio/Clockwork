@@ -1,0 +1,11 @@
+{
+  "outputs": [
+    {
+      "item": "minecraft:clay",
+      "weight": 20
+    },
+    {
+      "item": "minecraft:flint"
+    }
+  ]
+}

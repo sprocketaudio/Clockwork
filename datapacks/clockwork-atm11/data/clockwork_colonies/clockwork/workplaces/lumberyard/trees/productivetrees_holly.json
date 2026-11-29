@@ -1,0 +1,16 @@
+{
+  "input": "productivetrees:holly_sapling",
+  "tree": {
+    "log": "productivetrees:holly_log",
+    "leaves": "productivetrees:holly_leaves"
+  },
+  "outputs": [
+    {
+      "item": "productivetrees:holly_log",
+      "weight": 4
+    },
+    {
+      "item": "productivetrees:holly_sapling"
+    }
+  ]
+}

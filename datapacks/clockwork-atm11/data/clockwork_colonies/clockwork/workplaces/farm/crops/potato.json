@@ -1,0 +1,13 @@
+{
+  "input": "minecraft:potato",
+  "outputs": [
+    {
+      "item": "minecraft:potato",
+      "weight": 99
+    },
+    {
+      "item": "minecraft:poisonous_potato",
+      "weight": 1
+    }
+  ]
+}

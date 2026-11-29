@@ -1,0 +1,13 @@
+{
+  "input": "productivefarming:endive_seeds",
+  "plant": "productivefarming:endive",
+  "outputs": [
+    {
+      "item": "productivefarming:endive",
+      "weight": 4
+    },
+    {
+      "item": "productivefarming:endive_seeds"
+    }
+  ]
+}

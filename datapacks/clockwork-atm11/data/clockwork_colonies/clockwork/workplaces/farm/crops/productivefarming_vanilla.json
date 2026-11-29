@@ -1,0 +1,13 @@
+{
+  "input": "productivefarming:vanilla_seeds",
+  "plant": "productivefarming:vanilla",
+  "outputs": [
+    {
+      "item": "productivefarming:vanilla",
+      "weight": 4
+    },
+    {
+      "item": "productivefarming:vanilla_seeds"
+    }
+  ]
+}

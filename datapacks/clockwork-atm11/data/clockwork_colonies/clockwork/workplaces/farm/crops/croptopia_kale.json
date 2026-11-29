@@ -1,0 +1,9 @@
+{
+  "input": "croptopia:kale_seed",
+  "plant": "croptopia:kale_crop",
+  "outputs": [
+    {
+      "item": "croptopia:kale"
+    }
+  ]
+}

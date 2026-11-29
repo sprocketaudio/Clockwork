@@ -1,0 +1,13 @@
+{
+  "input": "minecraft:wheat_seeds",
+  "outputs": [
+    {
+      "item": "minecraft:wheat",
+      "weight": 80
+    },
+    {
+      "item": "minecraft:wheat_seeds",
+      "weight": 20
+    }
+  ]
+}

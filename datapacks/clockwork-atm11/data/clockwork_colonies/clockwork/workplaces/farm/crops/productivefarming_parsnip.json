@@ -1,0 +1,13 @@
+{
+  "input": "productivefarming:parsnip_seeds",
+  "plant": "productivefarming:parsnip",
+  "outputs": [
+    {
+      "item": "productivefarming:parsnip",
+      "weight": 4
+    },
+    {
+      "item": "productivefarming:parsnip_seeds"
+    }
+  ]
+}

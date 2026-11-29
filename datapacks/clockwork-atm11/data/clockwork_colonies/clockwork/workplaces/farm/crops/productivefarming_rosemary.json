@@ -1,0 +1,13 @@
+{
+  "input": "productivefarming:rosemary_seeds",
+  "plant": "productivefarming:rosemary",
+  "outputs": [
+    {
+      "item": "productivefarming:rosemary",
+      "weight": 4
+    },
+    {
+      "item": "productivefarming:rosemary_seeds"
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "input": "croptopia:garlic_seed",
+  "plant": "croptopia:garlic_crop",
+  "outputs": [
+    {
+      "item": "croptopia:garlic"
+    }
+  ]
+}

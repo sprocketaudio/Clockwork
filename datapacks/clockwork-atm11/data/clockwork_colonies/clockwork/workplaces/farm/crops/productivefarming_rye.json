@@ -1,0 +1,13 @@
+{
+  "input": "productivefarming:rye_seeds",
+  "plant": "productivefarming:rye",
+  "outputs": [
+    {
+      "item": "productivefarming:rye",
+      "weight": 4
+    },
+    {
+      "item": "productivefarming:rye_seeds"
+    }
+  ]
+}

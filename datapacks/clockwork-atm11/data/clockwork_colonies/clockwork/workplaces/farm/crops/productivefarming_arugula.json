@@ -1,0 +1,13 @@
+{
+  "input": "productivefarming:arugula_seeds",
+  "plant": "productivefarming:arugula",
+  "outputs": [
+    {
+      "item": "productivefarming:arugula",
+      "weight": 4
+    },
+    {
+      "item": "productivefarming:arugula_seeds"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "input": "productivefarming:basil_seeds",
+  "plant": "productivefarming:basil",
+  "outputs": [
+    {
+      "item": "productivefarming:basil",
+      "weight": 4
+    },
+    {
+      "item": "productivefarming:basil_seeds"
+    }
+  ]
+}

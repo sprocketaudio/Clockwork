@@ -1,0 +1,8 @@
+{
+  "entity": "livingthings:raccoon",
+  "outputs": [
+    {
+      "item": "minecraft:leather"
+    }
+  ]
+}

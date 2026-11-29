@@ -2,6 +2,16 @@ sourceSets {
     gameTest
 }
 
+tasks.named('processGameTestResources', ProcessResources) {
+    from(project(':colonies').file('src/main/resources')) {
+        include 'data/clockwork_colonies/clockwork/workplaces/animal_pen/**'
+        include 'data/clockwork_colonies/clockwork/workplaces/farm/**'
+        include 'data/clockwork_colonies/clockwork/workplaces/forge/**'
+        include 'data/clockwork_colonies/clockwork/workplaces/lumberyard/**'
+        include 'data/clockwork_colonies/clockwork/workplaces/quarry/**'
+    }
+}
+
 configurations {
     colonyAcceptanceMods {
         canBeConsumed = false

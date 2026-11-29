@@ -1,0 +1,20 @@
+{
+  "input": "productivetrees:ginkgo_sapling",
+  "tree": {
+    "log": "productivetrees:ginkgo_log",
+    "leaves": "productivetrees:ginkgo_leaves"
+  },
+  "outputs": [
+    {
+      "item": "productivetrees:ginkgo_log",
+      "weight": 4
+    },
+    {
+      "item": "productivetrees:ginkgo_nut",
+      "weight": 2
+    },
+    {
+      "item": "productivetrees:ginkgo_sapling"
+    }
+  ]
+}

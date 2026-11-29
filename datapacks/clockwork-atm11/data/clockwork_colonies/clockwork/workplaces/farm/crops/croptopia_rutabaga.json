@@ -1,0 +1,9 @@
+{
+  "input": "croptopia:rutabaga_seed",
+  "plant": "croptopia:rutabaga_crop",
+  "outputs": [
+    {
+      "item": "croptopia:rutabaga"
+    }
+  ]
+}

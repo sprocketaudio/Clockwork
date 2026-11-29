@@ -1,0 +1,13 @@
+{
+  "input": "productivefarming:watermint_seeds",
+  "plant": "productivefarming:watermint",
+  "outputs": [
+    {
+      "item": "productivefarming:watermint",
+      "weight": 4
+    },
+    {
+      "item": "productivefarming:watermint_seeds"
+    }
+  ]
+}

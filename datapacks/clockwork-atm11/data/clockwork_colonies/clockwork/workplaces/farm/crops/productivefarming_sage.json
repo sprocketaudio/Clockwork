@@ -1,0 +1,13 @@
+{
+  "input": "productivefarming:sage_seeds",
+  "plant": "productivefarming:sage",
+  "outputs": [
+    {
+      "item": "productivefarming:sage",
+      "weight": 4
+    },
+    {
+      "item": "productivefarming:sage_seeds"
+    }
+  ]
+}

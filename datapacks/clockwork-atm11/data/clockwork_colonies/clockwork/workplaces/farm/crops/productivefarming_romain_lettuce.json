@@ -1,0 +1,13 @@
+{
+  "input": "productivefarming:romain_lettuce_seeds",
+  "plant": "productivefarming:romain_lettuce",
+  "outputs": [
+    {
+      "item": "productivefarming:romain_lettuce",
+      "weight": 4
+    },
+    {
+      "item": "productivefarming:romain_lettuce_seeds"
+    }
+  ]
+}

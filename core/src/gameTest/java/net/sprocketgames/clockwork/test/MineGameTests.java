@@ -106,10 +106,10 @@ final class MineGameTests {
         test.assertFalse(menu.selectFocus(player, focusedRevision, Optional.of(Items.EMERALD)), "The old focus action is rejected");
 
         clickWith(menu, player, FIRST_MACHINE, new ItemStack(Items.BRUSH));
-        expectOutputs(test, menu, Items.FLINT);
+        test.assertTrue(mine.inventory().getItem(FIRST_MACHINE).isEmpty(), "Only the standard machines fit the Mine");
+        expectOutputs(test, menu);
         var copper = mine.mineMaterials(catalog).stream().filter(material -> material.item() == Items.RAW_COPPER).findFirst().orElseThrow();
-        test.assertValueEqual(copper.weight(), 20, "A datapack-defined machine changes the pool without duplicating overlapping outputs");
-        test.assertFalse(catalog.accepts(Items.STICK), "A group with an absent dependency is skipped");
+        test.assertValueEqual(copper.weight(), 5, "Bundled starter copper retains its original weight");
         clickWith(menu, player, FIRST_MACHINE, new ItemStack(rotary));
 
         focus(test, player, Items.RAW_GOLD);

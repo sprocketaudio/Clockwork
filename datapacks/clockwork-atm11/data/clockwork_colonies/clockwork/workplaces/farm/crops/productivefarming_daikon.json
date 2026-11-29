@@ -1,0 +1,13 @@
+{
+  "input": "productivefarming:daikon_seeds",
+  "plant": "productivefarming:daikon",
+  "outputs": [
+    {
+      "item": "productivefarming:daikon",
+      "weight": 4
+    },
+    {
+      "item": "productivefarming:daikon_seeds"
+    }
+  ]
+}

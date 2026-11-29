@@ -1,0 +1,16 @@
+{
+  "input": "productivetrees:mahogany_sapling",
+  "tree": {
+    "log": "productivetrees:mahogany_log",
+    "leaves": "productivetrees:mahogany_leaves"
+  },
+  "outputs": [
+    {
+      "item": "productivetrees:mahogany_log",
+      "weight": 4
+    },
+    {
+      "item": "productivetrees:mahogany_sapling"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "input": "minecraft:pumpkin_seeds",
+  "outputs": [
+    {
+      "item": "minecraft:pumpkin",
+      "weight": 80
+    },
+    {
+      "item": "minecraft:pumpkin_seeds",
+      "weight": 20
+    }
+  ]
+}

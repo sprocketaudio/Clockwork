@@ -1,0 +1,13 @@
+{
+  "input": "productivefarming:celery_seeds",
+  "plant": "productivefarming:celery",
+  "outputs": [
+    {
+      "item": "productivefarming:celery",
+      "weight": 4
+    },
+    {
+      "item": "productivefarming:celery_seeds"
+    }
+  ]
+}

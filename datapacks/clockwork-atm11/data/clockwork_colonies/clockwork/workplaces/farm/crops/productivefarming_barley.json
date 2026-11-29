@@ -1,0 +1,13 @@
+{
+  "input": "productivefarming:barley_seeds",
+  "plant": "productivefarming:barley",
+  "outputs": [
+    {
+      "item": "productivefarming:barley",
+      "weight": 4
+    },
+    {
+      "item": "productivefarming:barley_seeds"
+    }
+  ]
+}

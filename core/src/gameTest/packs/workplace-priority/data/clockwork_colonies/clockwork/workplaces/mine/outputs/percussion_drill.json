@@ -1,0 +1,9 @@
+{
+  "outputs": [],
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "clockwork_test_absent"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "input": "productivefarming:tobacco_seeds",
+  "plant": "productivefarming:tobacco",
+  "outputs": [
+    {
+      "item": "productivefarming:tobacco",
+      "weight": 4
+    },
+    {
+      "item": "productivefarming:tobacco_seeds"
+    }
+  ]
+}

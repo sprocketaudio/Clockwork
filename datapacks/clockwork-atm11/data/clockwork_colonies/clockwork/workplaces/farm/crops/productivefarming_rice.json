@@ -1,0 +1,13 @@
+{
+  "input": "productivefarming:rice_seeds",
+  "plant": "productivefarming:rice",
+  "outputs": [
+    {
+      "item": "productivefarming:rice",
+      "weight": 4
+    },
+    {
+      "item": "productivefarming:rice_seeds"
+    }
+  ]
+}

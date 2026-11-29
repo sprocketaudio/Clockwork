@@ -1,0 +1,8 @@
+{
+  "entity": "twilightforest:boar",
+  "outputs": [
+    {
+      "item": "minecraft:porkchop"
+    }
+  ]
+}

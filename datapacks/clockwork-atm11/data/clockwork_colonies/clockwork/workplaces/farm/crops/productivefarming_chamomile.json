@@ -1,0 +1,13 @@
+{
+  "input": "productivefarming:chamomile_seeds",
+  "plant": "productivefarming:chamomile",
+  "outputs": [
+    {
+      "item": "productivefarming:chamomile",
+      "weight": 4
+    },
+    {
+      "item": "productivefarming:chamomile_seeds"
+    }
+  ]
+}

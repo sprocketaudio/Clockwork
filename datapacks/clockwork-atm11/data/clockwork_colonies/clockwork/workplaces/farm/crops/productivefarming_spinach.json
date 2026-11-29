@@ -1,0 +1,13 @@
+{
+  "input": "productivefarming:spinach_seeds",
+  "plant": "productivefarming:spinach",
+  "outputs": [
+    {
+      "item": "productivefarming:spinach",
+      "weight": 4
+    },
+    {
+      "item": "productivefarming:spinach_seeds"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "input": "minecraft:birch_sapling",
+  "tree": {
+    "log": "minecraft:birch_log",
+    "leaves": "minecraft:birch_leaves"
+  },
+  "outputs": [
+    {
+      "item": "minecraft:birch_log",
+      "weight": 80
+    },
+    {
+      "item": "minecraft:birch_sapling",
+      "weight": 15
+    },
+    {
+      "item": "minecraft:stick",
+      "weight": 5
+    }
+  ]
+}

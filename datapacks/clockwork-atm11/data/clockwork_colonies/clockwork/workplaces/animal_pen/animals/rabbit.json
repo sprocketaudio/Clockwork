@@ -1,0 +1,17 @@
+{
+  "entity": "minecraft:rabbit",
+  "outputs": [
+    {
+      "item": "minecraft:rabbit",
+      "weight": 5
+    },
+    {
+      "item": "minecraft:rabbit_hide",
+      "weight": 4
+    },
+    {
+      "item": "minecraft:rabbit_foot",
+      "weight": 1
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "entity": "livingthings:ostrich",
+  "outputs": [
+    {
+      "item": "minecraft:feather"
+    },
+    {
+      "item": "livingthings:ostrich"
+    }
+  ]
+}

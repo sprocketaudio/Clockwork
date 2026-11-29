@@ -1,0 +1,16 @@
+{
+  "input": "productivetrees:rubber_tree_sapling",
+  "tree": {
+    "log": "productivetrees:rubber_tree_log",
+    "leaves": "productivetrees:rubber_tree_leaves"
+  },
+  "outputs": [
+    {
+      "item": "productivetrees:rubber_tree_log",
+      "weight": 4
+    },
+    {
+      "item": "productivetrees:rubber_tree_sapling"
+    }
+  ]
+}

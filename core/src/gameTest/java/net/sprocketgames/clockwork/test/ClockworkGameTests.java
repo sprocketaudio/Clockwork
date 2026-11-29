@@ -43,6 +43,7 @@ public final class ClockworkGameTests {
         tradeItems.registerSimpleItem("trade_goods");
         tradeItems.register(modBus);
         addTest("shared_upgrade_recipes", SharedRecipeTests::crafting);
+        addTest("guide_tips", GuideGameTests::tips);
         var press = new Fixture(id("empty"), 0, 95);
         addTest("shrinking_machine_statue", ShrinkingMachineTests::statueCycle, press);
         var bareStatues = new Block[] { Blocks.COPPER_GOLEM_STATUE, Blocks.EXPOSED_COPPER_GOLEM_STATUE,
@@ -65,7 +66,8 @@ public final class ClockworkGameTests {
         }
         if (Boolean.getBoolean("clockwork.boostBoundary")) {
             addTest("mine_reserve_boundary", BatchDeliveryGameTests::reserveBoundary, new Fixture(id("workplace"), 65, 350));
-            addTest("trade_datapack_reload", TradeGameTests::reload, new Fixture(id("workplace"), 65, 1200));
+            addTest("trade_datapack_reload", test -> test.runAfterDelay(360, () -> TradeGameTests.reload(test)),
+                    new Fixture(id("workplace"), 65, 1200));
             functions.register(modBus);
             modBus.addListener(this::registerTests);
             return;

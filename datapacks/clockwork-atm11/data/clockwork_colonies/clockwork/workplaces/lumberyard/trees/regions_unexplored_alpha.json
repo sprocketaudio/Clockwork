@@ -1,0 +1,16 @@
+{
+  "input": "regions_unexplored:alpha_sapling",
+  "tree": {
+    "log": "regions_unexplored:alpha_log",
+    "leaves": "regions_unexplored:alpha_leaves"
+  },
+  "outputs": [
+    {
+      "item": "regions_unexplored:alpha_log",
+      "weight": 4
+    },
+    {
+      "item": "regions_unexplored:alpha_sapling"
+    }
+  ]
+}

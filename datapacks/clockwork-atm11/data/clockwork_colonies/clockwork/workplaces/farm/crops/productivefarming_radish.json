@@ -1,0 +1,13 @@
+{
+  "input": "productivefarming:radish_seeds",
+  "plant": "productivefarming:radish",
+  "outputs": [
+    {
+      "item": "productivefarming:radish",
+      "weight": 4
+    },
+    {
+      "item": "productivefarming:radish_seeds"
+    }
+  ]
+}

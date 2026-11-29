@@ -1,49 +1,38 @@
 {
-  "machine": "clockwork_colonies:precision_core_drill",
   "outputs": [
     {
       "item": "minecraft:diamond",
-      "weight": 1,
+      "weight": 4,
       "requires_tool_for": "minecraft:diamond_ore"
     },
     {
       "item": "minecraft:emerald",
-      "weight": 1,
+      "weight": 4,
       "requires_tool_for": "minecraft:emerald_ore"
     },
     {
       "item": "alltheores:ruby",
-      "weight": 1,
+      "weight": 5,
       "requires_tool_for": "alltheores:ruby_ore"
     },
     {
       "item": "alltheores:sapphire",
-      "weight": 1,
+      "weight": 5,
       "requires_tool_for": "alltheores:sapphire_ore"
     },
     {
       "item": "alltheores:peridot",
-      "weight": 1,
+      "weight": 5,
       "requires_tool_for": "alltheores:peridot_ore"
     },
     {
       "item": "silentgems:aquamarine",
-      "weight": 1,
+      "weight": 3,
       "requires_tool_for": "silentgems:aquamarine_ore"
     },
     {
-      "item": "silentgems:carnelian",
-      "weight": 1,
-      "requires_tool_for": "silentgems:carnelian_ore"
-    },
-    {
-      "item": "silentgems:citrine",
-      "weight": 1,
-      "requires_tool_for": "silentgems:citrine_ore"
-    },
-    {
       "item": "silentgems:garnet",
-      "weight": 1,
+      "weight": 3,
       "requires_tool_for": "silentgems:garnet_ore"
     },
     {
@@ -53,12 +42,12 @@
     },
     {
       "item": "silentgems:opal",
-      "weight": 1,
+      "weight": 2,
       "requires_tool_for": "silentgems:opal_ore"
     },
     {
       "item": "silentgems:topaz",
-      "weight": 1,
+      "weight": 6,
       "requires_tool_for": "silentgems:topaz_ore"
     },
     {

@@ -1,0 +1,16 @@
+{
+  "input": "croptopia:coconut_sapling",
+  "tree": {
+    "log": "minecraft:jungle_log",
+    "leaves": "minecraft:jungle_leaves"
+  },
+  "outputs": [
+    {
+      "item": "croptopia:coconut",
+      "weight": 19
+    },
+    {
+      "item": "croptopia:coconut_sapling"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "input": "productivefarming:sweet_marjoram_seeds",
+  "plant": "productivefarming:sweet_marjoram",
+  "outputs": [
+    {
+      "item": "productivefarming:sweet_marjoram",
+      "weight": 4
+    },
+    {
+      "item": "productivefarming:sweet_marjoram_seeds"
+    }
+  ]
+}

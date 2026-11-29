@@ -1,0 +1,13 @@
+{
+  "input": "productivefarming:parsley_seeds",
+  "plant": "productivefarming:parsley",
+  "outputs": [
+    {
+      "item": "productivefarming:parsley",
+      "weight": 4
+    },
+    {
+      "item": "productivefarming:parsley_seeds"
+    }
+  ]
+}

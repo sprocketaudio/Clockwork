@@ -1,0 +1,13 @@
+{
+  "input": "productivefarming:ferula_seeds",
+  "plant": "productivefarming:ferula",
+  "outputs": [
+    {
+      "item": "productivefarming:ferula",
+      "weight": 4
+    },
+    {
+      "item": "productivefarming:ferula_seeds"
+    }
+  ]
+}

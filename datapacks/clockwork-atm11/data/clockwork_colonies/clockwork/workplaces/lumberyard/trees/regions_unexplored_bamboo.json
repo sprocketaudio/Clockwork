@@ -1,0 +1,16 @@
+{
+  "input": "regions_unexplored:bamboo_sapling",
+  "tree": {
+    "log": "regions_unexplored:bamboo_log",
+    "leaves": "regions_unexplored:bamboo_leaves"
+  },
+  "outputs": [
+    {
+      "item": "regions_unexplored:bamboo_log",
+      "weight": 4
+    },
+    {
+      "item": "regions_unexplored:bamboo_sapling"
+    }
+  ]
+}

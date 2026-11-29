@@ -1,0 +1,16 @@
+{
+  "input": "regions_unexplored:pine_sapling",
+  "tree": {
+    "log": "regions_unexplored:pine_log",
+    "leaves": "regions_unexplored:pine_leaves"
+  },
+  "outputs": [
+    {
+      "item": "regions_unexplored:pine_log",
+      "weight": 4
+    },
+    {
+      "item": "regions_unexplored:pine_sapling"
+    }
+  ]
+}

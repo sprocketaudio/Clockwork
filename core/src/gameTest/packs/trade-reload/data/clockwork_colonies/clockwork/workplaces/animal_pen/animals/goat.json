@@ -1,0 +1,8 @@
+{
+  "entity": "minecraft:goat",
+  "outputs": [
+    {
+      "item": "minecraft:slime_ball"
+    }
+  ]
+}

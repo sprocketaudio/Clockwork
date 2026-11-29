@@ -1,0 +1,13 @@
+{
+  "input": "productivefarming:leek_seeds",
+  "plant": "productivefarming:leek",
+  "outputs": [
+    {
+      "item": "productivefarming:leek",
+      "weight": 4
+    },
+    {
+      "item": "productivefarming:leek_seeds"
+    }
+  ]
+}

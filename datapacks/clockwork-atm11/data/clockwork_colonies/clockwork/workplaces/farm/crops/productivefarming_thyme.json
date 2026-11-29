@@ -1,0 +1,13 @@
+{
+  "input": "productivefarming:thyme_seeds",
+  "plant": "productivefarming:thyme",
+  "outputs": [
+    {
+      "item": "productivefarming:thyme",
+      "weight": 4
+    },
+    {
+      "item": "productivefarming:thyme_seeds"
+    }
+  ]
+}

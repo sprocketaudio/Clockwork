@@ -1,0 +1,13 @@
+{
+  "input": "productivefarming:salsify_seeds",
+  "plant": "productivefarming:salsify",
+  "outputs": [
+    {
+      "item": "productivefarming:salsify",
+      "weight": 4
+    },
+    {
+      "item": "productivefarming:salsify_seeds"
+    }
+  ]
+}

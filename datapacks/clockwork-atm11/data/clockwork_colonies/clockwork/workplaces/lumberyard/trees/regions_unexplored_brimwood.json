@@ -1,0 +1,16 @@
+{
+  "input": "regions_unexplored:brimwood_sapling",
+  "tree": {
+    "log": "regions_unexplored:brimwood_log",
+    "leaves": "regions_unexplored:brimwood_leaves"
+  },
+  "outputs": [
+    {
+      "item": "regions_unexplored:brimwood_log",
+      "weight": 4
+    },
+    {
+      "item": "regions_unexplored:brimwood_sapling"
+    }
+  ]
+}

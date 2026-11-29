@@ -1,0 +1,11 @@
+{
+  "entity": "twilightforest:dwarf_rabbit",
+  "outputs": [
+    {
+      "item": "minecraft:rabbit"
+    },
+    {
+      "item": "minecraft:rabbit_hide"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "input": "productivefarming:catnip_seeds",
+  "plant": "productivefarming:catnip",
+  "outputs": [
+    {
+      "item": "productivefarming:catnip",
+      "weight": 4
+    },
+    {
+      "item": "productivefarming:catnip_seeds"
+    }
+  ]
+}

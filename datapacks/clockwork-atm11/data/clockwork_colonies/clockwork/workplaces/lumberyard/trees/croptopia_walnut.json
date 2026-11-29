@@ -1,0 +1,16 @@
+{
+  "input": "croptopia:walnut_sapling",
+  "tree": {
+    "log": "minecraft:dark_oak_log",
+    "leaves": "minecraft:dark_oak_leaves"
+  },
+  "outputs": [
+    {
+      "item": "croptopia:walnut",
+      "weight": 19
+    },
+    {
+      "item": "croptopia:walnut_sapling"
+    }
+  ]
+}

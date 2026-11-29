@@ -1,0 +1,13 @@
+{
+  "input": "productivefarming:teff_seeds",
+  "plant": "productivefarming:teff",
+  "outputs": [
+    {
+      "item": "productivefarming:teff",
+      "weight": 4
+    },
+    {
+      "item": "productivefarming:teff_seeds"
+    }
+  ]
+}

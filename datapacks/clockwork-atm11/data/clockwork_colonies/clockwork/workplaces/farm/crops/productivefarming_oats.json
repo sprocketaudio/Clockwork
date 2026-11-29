@@ -1,0 +1,13 @@
+{
+  "input": "productivefarming:oats_seeds",
+  "plant": "productivefarming:oats",
+  "outputs": [
+    {
+      "item": "productivefarming:oats",
+      "weight": 4
+    },
+    {
+      "item": "productivefarming:oats_seeds"
+    }
+  ]
+}

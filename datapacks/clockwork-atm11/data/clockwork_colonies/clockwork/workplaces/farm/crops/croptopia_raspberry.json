@@ -1,0 +1,9 @@
+{
+  "input": "croptopia:raspberry_seed",
+  "plant": "croptopia:raspberry_crop",
+  "outputs": [
+    {
+      "item": "croptopia:raspberry"
+    }
+  ]
+}

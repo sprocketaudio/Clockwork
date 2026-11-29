@@ -1,0 +1,13 @@
+{
+  "input": "minecraft:melon_seeds",
+  "outputs": [
+    {
+      "item": "minecraft:melon_slice",
+      "weight": 80
+    },
+    {
+      "item": "minecraft:melon_seeds",
+      "weight": 20
+    }
+  ]
+}

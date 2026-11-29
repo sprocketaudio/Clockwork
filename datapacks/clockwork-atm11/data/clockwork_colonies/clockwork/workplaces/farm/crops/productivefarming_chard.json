@@ -1,0 +1,13 @@
+{
+  "input": "productivefarming:chard_seeds",
+  "plant": "productivefarming:chard",
+  "outputs": [
+    {
+      "item": "productivefarming:chard",
+      "weight": 4
+    },
+    {
+      "item": "productivefarming:chard_seeds"
+    }
+  ]
+}

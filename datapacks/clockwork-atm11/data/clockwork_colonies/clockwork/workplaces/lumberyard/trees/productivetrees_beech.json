@@ -1,0 +1,20 @@
+{
+  "input": "productivetrees:beech_sapling",
+  "tree": {
+    "log": "productivetrees:beech_log",
+    "leaves": "productivetrees:beech_leaves"
+  },
+  "outputs": [
+    {
+      "item": "productivetrees:beech_log",
+      "weight": 4
+    },
+    {
+      "item": "productivetrees:beechnut",
+      "weight": 2
+    },
+    {
+      "item": "productivetrees:beech_sapling"
+    }
+  ]
+}

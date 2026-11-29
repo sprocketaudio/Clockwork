@@ -1,0 +1,9 @@
+{
+  "input": "productivefarming:cantaloupe_seeds",
+  "plant": "productivefarming:cantaloupe",
+  "outputs": [
+    {
+      "item": "productivefarming:cantaloupe"
+    }
+  ]
+}

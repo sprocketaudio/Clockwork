@@ -1,0 +1,13 @@
+{
+  "input": "productivefarming:sugar_beet_seeds",
+  "plant": "productivefarming:sugar_beet",
+  "outputs": [
+    {
+      "item": "productivefarming:sugar_beet",
+      "weight": 4
+    },
+    {
+      "item": "productivefarming:sugar_beet_seeds"
+    }
+  ]
+}

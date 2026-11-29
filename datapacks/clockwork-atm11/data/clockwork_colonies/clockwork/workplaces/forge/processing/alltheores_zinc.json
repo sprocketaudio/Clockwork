@@ -1,0 +1,4 @@
+{
+  "input": "alltheores:raw_zinc",
+  "recipe": "alltheores:smelting/zinc/raw_from_smelting"
+}

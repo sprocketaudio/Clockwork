@@ -1,0 +1,11 @@
+{
+  "entity": "twilightforest:bighorn_sheep",
+  "outputs": [
+    {
+      "item": "minecraft:white_wool"
+    },
+    {
+      "item": "minecraft:mutton"
+    }
+  ]
+}

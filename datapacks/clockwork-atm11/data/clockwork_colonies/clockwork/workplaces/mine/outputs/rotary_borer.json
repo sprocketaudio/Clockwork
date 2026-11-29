@@ -1,49 +1,48 @@
 {
-  "machine": "clockwork_colonies:rotary_borer",
   "outputs": [
     {
       "item": "minecraft:raw_iron",
-      "weight": 4,
+      "weight": 16,
       "requires_tool_for": "minecraft:iron_ore"
     },
     {
       "item": "minecraft:raw_gold",
-      "weight": 2,
+      "weight": 8,
       "requires_tool_for": "minecraft:gold_ore"
     },
     {
       "item": "alltheores:raw_aluminum",
-      "weight": 2,
+      "weight": 13,
       "requires_tool_for": "alltheores:aluminum_ore"
     },
     {
       "item": "alltheores:raw_lead",
-      "weight": 2,
+      "weight": 7,
       "requires_tool_for": "alltheores:lead_ore"
     },
     {
       "item": "alltheores:raw_nickel",
-      "weight": 2,
+      "weight": 5,
       "requires_tool_for": "alltheores:nickel_ore"
     },
     {
       "item": "alltheores:raw_osmium",
-      "weight": 2,
+      "weight": 8,
       "requires_tool_for": "alltheores:osmium_ore"
     },
     {
       "item": "alltheores:raw_silver",
-      "weight": 2,
+      "weight": 8,
       "requires_tool_for": "alltheores:silver_ore"
     },
     {
       "item": "alltheores:raw_tin",
-      "weight": 2,
+      "weight": 11,
       "requires_tool_for": "alltheores:tin_ore"
     },
     {
       "item": "alltheores:raw_zinc",
-      "weight": 2,
+      "weight": 9,
       "requires_tool_for": "alltheores:zinc_ore"
     }
   ]

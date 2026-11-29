@@ -1,0 +1,16 @@
+{
+  "input": "productivetrees:dogwood_sapling",
+  "tree": {
+    "log": "productivetrees:dogwood_log",
+    "leaves": "productivetrees:dogwood_leaves"
+  },
+  "outputs": [
+    {
+      "item": "productivetrees:dogwood_log",
+      "weight": 4
+    },
+    {
+      "item": "productivetrees:dogwood_sapling"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "input": "aether_ii:skyroot_sapling",
+  "tree": {
+    "log": "aether_ii:skyroot_log",
+    "leaves": "aether_ii:skyroot_leaves"
+  },
+  "outputs": [
+    {
+      "item": "aether_ii:skyroot_log",
+      "weight": 4
+    },
+    {
+      "item": "aether_ii:skyroot_sapling"
+    }
+  ]
+}

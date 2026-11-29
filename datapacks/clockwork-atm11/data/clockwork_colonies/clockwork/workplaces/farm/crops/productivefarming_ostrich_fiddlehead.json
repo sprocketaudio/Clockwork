@@ -1,0 +1,13 @@
+{
+  "input": "productivefarming:ostrich_fiddlehead_seeds",
+  "plant": "productivefarming:ostrich_fiddlehead",
+  "outputs": [
+    {
+      "item": "productivefarming:ostrich_fiddlehead",
+      "weight": 4
+    },
+    {
+      "item": "productivefarming:ostrich_fiddlehead_seeds"
+    }
+  ]
+}

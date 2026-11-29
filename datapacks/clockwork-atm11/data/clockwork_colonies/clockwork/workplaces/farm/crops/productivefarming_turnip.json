@@ -1,0 +1,13 @@
+{
+  "input": "productivefarming:turnip_seeds",
+  "plant": "productivefarming:turnip",
+  "outputs": [
+    {
+      "item": "productivefarming:turnip",
+      "weight": 4
+    },
+    {
+      "item": "productivefarming:turnip_seeds"
+    }
+  ]
+}

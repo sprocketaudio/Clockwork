@@ -1,0 +1,16 @@
+{
+  "input": "productivetrees:red_maple_sapling",
+  "tree": {
+    "log": "productivetrees:red_maple_log",
+    "leaves": "productivetrees:red_maple_leaves"
+  },
+  "outputs": [
+    {
+      "item": "productivetrees:red_maple_log",
+      "weight": 4
+    },
+    {
+      "item": "productivetrees:red_maple_sapling"
+    }
+  ]
+}

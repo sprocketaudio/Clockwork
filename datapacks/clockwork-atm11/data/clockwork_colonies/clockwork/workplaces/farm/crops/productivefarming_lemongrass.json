@@ -1,0 +1,13 @@
+{
+  "input": "productivefarming:lemongrass_seeds",
+  "plant": "productivefarming:lemongrass",
+  "outputs": [
+    {
+      "item": "productivefarming:lemongrass",
+      "weight": 4
+    },
+    {
+      "item": "productivefarming:lemongrass_seeds"
+    }
+  ]
+}

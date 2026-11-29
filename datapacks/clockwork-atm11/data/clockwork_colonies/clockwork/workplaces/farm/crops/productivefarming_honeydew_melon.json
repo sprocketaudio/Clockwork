@@ -1,0 +1,9 @@
+{
+  "input": "productivefarming:honeydew_melon_seeds",
+  "plant": "productivefarming:honeydew_melon",
+  "outputs": [
+    {
+      "item": "productivefarming:honeydew_melon"
+    }
+  ]
+}

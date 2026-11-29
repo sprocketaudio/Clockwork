@@ -1,0 +1,16 @@
+{
+  "input": "regions_unexplored:larch_sapling",
+  "tree": {
+    "log": "regions_unexplored:larch_log",
+    "leaves": "regions_unexplored:larch_leaves"
+  },
+  "outputs": [
+    {
+      "item": "regions_unexplored:larch_log",
+      "weight": 4
+    },
+    {
+      "item": "regions_unexplored:larch_sapling"
+    }
+  ]
+}

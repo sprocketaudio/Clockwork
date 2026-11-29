@@ -1,0 +1,13 @@
+{
+  "input": "productivefarming:tea_seeds",
+  "plant": "productivefarming:tea",
+  "outputs": [
+    {
+      "item": "productivefarming:tea",
+      "weight": 4
+    },
+    {
+      "item": "productivefarming:tea_seeds"
+    }
+  ]
+}

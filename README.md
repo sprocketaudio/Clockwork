@@ -9,11 +9,13 @@ The project consists of two mods:
 
 Colonies requires the matching version of Core.
 
-**Minecraft 26.1.2 | NeoForge 26.1.2.129**
+**Minecraft 26.1.2 | NeoForge 26.1.2.126 or newer**
 
 ## In-game guide
 
 Clockwork includes an in-game guide covering its gameplay mechanics, workplaces and progression.
+
+Open **Tips & Tricks**, just after **Getting Started**, for practical advice on golems, workplaces and trading.
 
 Press **Ctrl+G** at any time while playing to open it. You can also hover over a Clockwork item and use the shortcut to open its relevant section.
 
@@ -39,7 +41,7 @@ All of Clockwork's default definitions are included inside the Colonies JAR.
 4. Edit the JSON files to change, remove or add content.
 5. Install the datapack in your world and run `/reload`.
 
-**Datapacks replace the default definitions for the categories they provide. They do not merge with them.**
+**Each category uses the complete collection from the highest-priority enabled datapack that supplies valid, active definitions for it.** Categories without a replacement use the bundled definitions.
 
 For example, if you want to change the Mine's available resources, copy its mining definitions, edit the output lists and include the complete revised set in your datapack.
 
@@ -476,7 +478,7 @@ These values determine the XP needed to reach Levels 2 and 3.
 
 The available definitions cover the Mine, Quarry, Farm, Lumberyard, Forge, Animal Pen, Warehouse and Repair Station.
 
-Copy and edit the relevant files to change workplace progression.
+Copy the whole upgrades folder to customise workplace progression. A workplace whose threshold file is omitted uses the game's base XP thresholds.
 
 ## Trading
 

@@ -1,0 +1,13 @@
+{
+  "input": "productivefarming:fat_hen_seeds",
+  "plant": "productivefarming:fat_hen",
+  "outputs": [
+    {
+      "item": "productivefarming:fat_hen",
+      "weight": 4
+    },
+    {
+      "item": "productivefarming:fat_hen_seeds"
+    }
+  ]
+}

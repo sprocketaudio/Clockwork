@@ -1,0 +1,11 @@
+{
+  "outputs": [
+    {
+      "item": "minecraft:clay",
+      "weight": 3
+    },
+    {
+      "item": "clockwork_tests:trade_goods"
+    }
+  ]
+}

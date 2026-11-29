@@ -1,0 +1,13 @@
+{
+  "input": "productivefarming:quinoa_seeds",
+  "plant": "productivefarming:quinoa",
+  "outputs": [
+    {
+      "item": "productivefarming:quinoa",
+      "weight": 4
+    },
+    {
+      "item": "productivefarming:quinoa_seeds"
+    }
+  ]
+}

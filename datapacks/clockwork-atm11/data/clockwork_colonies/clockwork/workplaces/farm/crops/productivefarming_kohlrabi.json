@@ -1,0 +1,13 @@
+{
+  "input": "productivefarming:kohlrabi_seeds",
+  "plant": "productivefarming:kohlrabi",
+  "outputs": [
+    {
+      "item": "productivefarming:kohlrabi",
+      "weight": 4
+    },
+    {
+      "item": "productivefarming:kohlrabi_seeds"
+    }
+  ]
+}

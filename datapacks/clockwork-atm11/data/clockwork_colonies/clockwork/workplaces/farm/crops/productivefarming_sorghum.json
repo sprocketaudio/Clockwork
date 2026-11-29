@@ -1,0 +1,13 @@
+{
+  "input": "productivefarming:sorghum_seeds",
+  "plant": "productivefarming:sorghum",
+  "outputs": [
+    {
+      "item": "productivefarming:sorghum",
+      "weight": 4
+    },
+    {
+      "item": "productivefarming:sorghum_seeds"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "input": "productivetrees:balsam_fir_sapling",
+  "tree": {
+    "log": "productivetrees:balsam_fir_log",
+    "leaves": "productivetrees:balsam_fir_leaves"
+  },
+  "outputs": [
+    {
+      "item": "productivetrees:balsam_fir_log",
+      "weight": 4
+    },
+    {
+      "item": "productivetrees:balsam_fir_sapling"
+    }
+  ]
+}

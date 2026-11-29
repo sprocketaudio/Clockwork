@@ -2,12 +2,12 @@
   "outputs": [
     {
       "item": "minecraft:coal",
-      "weight": 6,
+      "weight": 24,
       "requires_tool_for": "minecraft:coal_ore"
     },
     {
       "item": "minecraft:raw_copper",
-      "weight": 5,
+      "weight": 20,
       "requires_tool_for": "minecraft:copper_ore"
     }
   ]

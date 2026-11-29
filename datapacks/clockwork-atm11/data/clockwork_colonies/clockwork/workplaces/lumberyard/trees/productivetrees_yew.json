@@ -1,0 +1,16 @@
+{
+  "input": "productivetrees:yew_sapling",
+  "tree": {
+    "log": "productivetrees:yew_log",
+    "leaves": "productivetrees:yew_leaves"
+  },
+  "outputs": [
+    {
+      "item": "productivetrees:yew_log",
+      "weight": 4
+    },
+    {
+      "item": "productivetrees:yew_sapling"
+    }
+  ]
+}

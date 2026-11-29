@@ -1,0 +1,13 @@
+{
+  "input": "productivefarming:fenugreek_seeds",
+  "plant": "productivefarming:fenugreek",
+  "outputs": [
+    {
+      "item": "productivefarming:fenugreek",
+      "weight": 4
+    },
+    {
+      "item": "productivefarming:fenugreek_seeds"
+    }
+  ]
+}

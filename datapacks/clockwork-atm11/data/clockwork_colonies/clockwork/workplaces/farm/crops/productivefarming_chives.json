@@ -1,0 +1,13 @@
+{
+  "input": "productivefarming:chives_seeds",
+  "plant": "productivefarming:chives",
+  "outputs": [
+    {
+      "item": "productivefarming:chives",
+      "weight": 4
+    },
+    {
+      "item": "productivefarming:chives_seeds"
+    }
+  ]
+}

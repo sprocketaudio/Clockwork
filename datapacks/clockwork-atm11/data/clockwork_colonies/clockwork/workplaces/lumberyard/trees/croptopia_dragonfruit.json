@@ -1,0 +1,16 @@
+{
+  "input": "croptopia:dragonfruit_sapling",
+  "tree": {
+    "log": "minecraft:jungle_log",
+    "leaves": "minecraft:oak_leaves"
+  },
+  "outputs": [
+    {
+      "item": "croptopia:dragonfruit",
+      "weight": 19
+    },
+    {
+      "item": "croptopia:dragonfruit_sapling"
+    }
+  ]
+}

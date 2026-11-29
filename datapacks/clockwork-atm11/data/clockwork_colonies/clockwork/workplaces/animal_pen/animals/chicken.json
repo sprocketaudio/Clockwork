@@ -1,0 +1,17 @@
+{
+  "entity": "minecraft:chicken",
+  "outputs": [
+    {
+      "item": "minecraft:egg",
+      "weight": 5
+    },
+    {
+      "item": "minecraft:feather",
+      "weight": 4
+    },
+    {
+      "item": "minecraft:chicken",
+      "weight": 3
+    }
+  ]
+}

@@ -1,11 +1,15 @@
 
 package net.sprocketgames.clockwork.test;
 
+import io.netty.buffer.Unpooled;
+import java.util.ArrayList;
 import java.util.List;
+import java.util.Set;
 import java.util.Optional;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.ProblemReporter;
 import net.minecraft.util.datafix.DataFixers;
@@ -22,9 +26,13 @@ import net.minecraft.world.level.storage.TagValueOutput;
 import net.minecraft.world.phys.Vec3;
 import net.sprocketgames.clockwork.colonies.ColoniesContent;
 import net.sprocketgames.clockwork.colonies.ColoniesData;
+import net.sprocketgames.clockwork.colonies.FacilityKind;
+import net.sprocketgames.clockwork.colonies.ForgeCatalog;
+import net.sprocketgames.clockwork.colonies.MineCatalog;
 import net.sprocketgames.clockwork.colonies.ProducerWork;
 import net.sprocketgames.clockwork.colonies.TradeMenu;
 import net.sprocketgames.clockwork.colonies.WarehouseMenu;
+import net.sprocketgames.clockwork.colonies.WorkplaceMenu;
 import net.sprocketgames.clockwork.core.CoreContent;
 import net.sprocketgames.clockwork.core.menu.DetailsMenu;
 import net.sprocketgames.clockwork.core.townhall.TownHallBlock;
@@ -74,7 +82,7 @@ final class TradeGameTests {
         var trade = (TradeMenu) player.containerMenu;
         for (var item : List.of(Items.COAL, Items.RAW_IRON, Items.DIAMOND, Items.COBBLESTONE, Items.WHEAT_SEEDS,
                 Items.WHEAT, Items.OAK_LOG, Items.EGG, Items.BLACK_WOOL, Items.COPPER_INGOT, Items.GLASS,
-                Items.FLINT, Items.GLOW_BERRIES, Items.WARPED_STEM)) {
+                Items.GLOW_BERRIES, Items.WARPED_STEM)) {
             test.assertTrue(trade.view().products().stream().anyMatch(product -> product.item().equals(BuiltInRegistries.ITEM.getKey(item))),
                     "Trade finds defined output " + item);
         }
@@ -83,9 +91,6 @@ final class TradeGameTests {
                 Items.IRON_INGOT, 3, Items.GOLD_INGOT, 4, Items.COBBLESTONE, 1, Items.STONE, 1, Items.GLASS, 2, Items.BRICK, 2);
         expectedPrices.forEach((item, value) -> test.assertValueEqual(prices.get(BuiltInRegistries.ITEM.getKey(item)), value,
                 "Trade price for " + item));
-        var custom = Identifier.fromNamespaceAndPath("clockwork_tests", "trade_goods");
-        test.assertTrue(trade.view().products().stream().anyMatch(product -> product.item().equals(custom) && product.credits() == 3),
-                "A datapack-defined modded item uses its configured price");
         var diamond = BuiltInRegistries.ITEM.getKey(Items.DIAMOND);
         test.assertTrue(trade.view().products().stream().anyMatch(product -> product.item().equals(diamond) && !product.available()),
                 "A known product is selectable before the colony can make it");
@@ -342,43 +347,117 @@ final class TradeGameTests {
         placeAt(test, player, MINE, new ItemStack(ColoniesContent.MINE_ITEM.get()));
         var mine = facility(test, MINE);
         var worker = recruit(test, player, STATUE);
-        test.assertTrue(ColoniesData.get(level).assign(mine, worker.getUUID()), "Staff the Mine");
+        var data = ColoniesData.get(level);
+        test.assertTrue(data.assign(mine, worker.getUUID()), "Staff the Mine");
         mine.inventory().setItem(0, new ItemStack(Items.IRON_PICKAXE));
-        var machine = BuiltInRegistries.ITEM.getValue(Identifier.fromNamespaceAndPath("clockwork_tests", "trade_goods"));
+        var rotary = ColoniesContent.ROTARY_BORER.get();
         var clay = BuiltInRegistries.ITEM.getKey(Items.CLAY);
         var diamond = BuiltInRegistries.ITEM.getKey(Items.DIAMOND);
-        var packs = new java.util.ArrayList<>(server.getPackRepository().getSelectedIds());
-        var without = new java.util.ArrayList<>(packs);
-        String added = "file/trade-reload";
-        test.assertTrue(without.remove(added), "The trade reload pack is available");
-        packs.remove(added);
-        packs.add(added);
-        server.reloadResources(without).join();
-
+        var custom = Identifier.fromNamespaceAndPath("clockwork_tests", "trade_goods");
+        var base = new ArrayList<>(server.getPackRepository().getSelectedIds());
+        var lower = "file/workplace-priority";
+        var higher = "file/trade-reload";
+        test.assertTrue(base.remove(lower) && base.remove(higher), "Both replacement packs are available");
+        server.reloadResources(base).join();
+        test.assertTrue(mine.mineMaterials(MineCatalog.get(server)).stream().anyMatch(material -> material.item() == Items.COAL),
+                "Coal is in the bundled starter pool");
         var before = openTrade(test, player);
         test.assertTrue(before.view().products().stream().noneMatch(product -> product.item().equals(clay)), "Clay blocks are initially absent");
         test.assertTrue(before.view().products().stream().anyMatch(product -> product.item().equals(diamond) && product.credits() == 8),
                 "The default diamond price is active");
+        var packs = new ArrayList<>(base);
+        packs.add(lower);
         server.reloadResources(packs).join();
+        test.assertTrue(MineCatalog.get(server).quarry().stream().anyMatch(output -> output.item() == Items.COBBLESTONE),
+                "An optional pack whose Quarry definition is inactive leaves that category available");
+        test.assertTrue(MineCatalog.get(server).planting(FacilityKind.FARM, Items.WHEAT_SEEDS) != null,
+                "A Mine replacement does not affect the Farm");
+
+        packs.add(higher);
+        server.reloadResources(packs).join();
+        var active = MineCatalog.get(server);
+        test.assertTrue(mine.mineMaterials(active).isEmpty(), "The top pack omits the entire starter pool");
+        test.assertTrue(active.planting(FacilityKind.FARM, Items.SWEET_BERRIES) != null
+                && active.planting(FacilityKind.FARM, Items.WHEAT_SEEDS) == null, "The Farm uses only the replacement planting list");
+        test.assertTrue(active.planting(FacilityKind.LUMBERYARD, Items.DEAD_BUSH) != null
+                && active.planting(FacilityKind.LUMBERYARD, Items.OAK_SAPLING) == null, "The Lumberyard uses only the replacement planting list");
+        test.assertValueEqual(active.quarry().stream().map(MineCatalog.QuarryOutput::item).toList(),
+                List.of(Items.DRIPSTONE_BLOCK), "The Quarry uses only its replacement list");
+        test.assertTrue(ForgeCatalog.resolve(level, new ItemStack(Items.CLAY_BALL)).isPresent()
+                && ForgeCatalog.resolve(level, new ItemStack(Items.RAW_COPPER)).isEmpty(), "The Forge uses only the replacement processes");
+
         var enabled = openTrade(test, player);
         test.assertTrue(enabled.view().products().stream().anyMatch(product -> product.item().equals(clay) && !product.available()),
-                "Reload adds a new product without claiming the colony has unlocked it");
+                "The new product is listed before the colony can make it");
         test.assertTrue(enabled.view().products().stream().anyMatch(product -> product.item().equals(diamond) && product.credits() == 11),
-                "Reload replaces the datapack price");
-        mine.inventory().setItem(2, new ItemStack(machine));
+                "Trade prices still resolve by item ID");
+        test.assertTrue(enabled.view().products().stream().anyMatch(product -> product.item().equals(custom) && product.credits() == 3),
+                "A registered modded product can use its own price");
+        test.assertTrue(enabled.view().products().stream().anyMatch(product -> product.item().equals(BuiltInRegistries.ITEM.getKey(Items.SLIME_BALL)))
+                && enabled.view().products().stream().noneMatch(product -> product.item().equals(BuiltInRegistries.ITEM.getKey(Items.PORKCHOP))),
+                "Trade sees the replacement Animal Pen outputs");
+
+        mine.inventory().setItem(WorkplaceMenu.MINE_FIRST_MACHINE, new ItemStack(rotary));
+        test.assertValueEqual(mine.mineMaterials(active).stream().map(MineCatalog.Material::item).collect(java.util.stream.Collectors.toSet()),
+                Set.of(Items.CLAY, BuiltInRegistries.ITEM.getValue(custom)), "Mine does not merge other packs or namespaces");
+        test.assertValueEqual(mine.mineMaterials(active).getFirst().weight(), 3, "The higher priority definition supplies the Clay weight");
+        checkReplacementSync(test, active);
+        standAt(test, player, MINE);
+        use(test, player, MINE, ItemStack.EMPTY);
+        var menu = (WorkplaceMenu) player.containerMenu;
+        menu.broadcastChanges();
+        test.assertValueEqual(menu.view().progress().nextThreshold(), 7, "The Mine uses the replacement upgrade threshold");
+        focus(test, player, Items.CLAY);
+        test.assertTrue(data.storeGoods(level, worker.getUUID(), mine, new ItemStack(Items.CLAY), 1),
+                "The worker can store the replacement output");
         var equipped = openTrade(test, player);
         test.assertTrue(equipped.view().products().stream().anyMatch(product -> product.item().equals(clay) && product.available()),
-                "Installing the configured machinery enables production in this colony");
+                "The installed machine enables the new product");
         equipped.setCarried(new ItemStack(Items.CLAY));
         test.assertTrue(equipped.clickMenuButton(player, 0), "Select the new product");
         equipped.setCarried(ItemStack.EMPTY);
-        server.reloadResources(without).join();
+
+        var reversed = new ArrayList<>(base);
+        reversed.add(higher);
+        reversed.add(lower);
+        server.reloadResources(reversed).join();
+        var next = MineCatalog.get(server);
+        var resolved = mine.mineMaterials(next);
+        test.assertValueEqual(resolved.stream().map(MineCatalog.Material::item).toList(),
+                List.of(Items.COPPER_INGOT, Items.CLAY, Items.FLINT), "Priority alone selects the complete Mine collection");
+        test.assertValueEqual(resolved.get(1).weight(), 20, "Reordering the packs changes the chosen weight");
+        test.assertTrue(next.planting(FacilityKind.FARM, Items.SWEET_BERRIES) != null
+                && next.quarry().getFirst().item() == Items.DRIPSTONE_BLOCK, "An inactive or absent category does not replace a lower pack");
+
+        server.reloadResources(base).join();
         var disabled = openTrade(test, player);
         test.assertTrue(disabled.view().products().stream().noneMatch(product -> product.item().equals(clay)), "Removing the pack removes the product");
-        test.assertValueEqual(disabled.view().exports().getFirst().orElseThrow(), clay, "Existing selections remain visible for clearing");
-        test.assertValueEqual(disabled.view().status(), 0, "An obsolete selection cannot enable exports");
-        server.reloadResources(packs).join();
+        test.assertValueEqual(disabled.view().exports().getFirst().orElseThrow(), clay, "Existing exports remain visible for clearing");
+        test.assertValueEqual(disabled.view().status(), 0, "An obsolete export cannot start a delivery");
+        mine.outputs(level);
+        test.assertTrue(mine.focuses().isEmpty(), "Unavailable production focus is cleared on the existing workplace");
+        test.assertTrue(mine.inventory().getItem(WorkplaceMenu.MINE_FIRST_MACHINE).is(rotary), "Reload preserves the installed machine");
+        test.assertTrue(mine.goodsContents().stream().anyMatch(stack -> stack.is(Items.CLAY)), "Reload preserves already produced Goods");
         test.succeed();
+    }
+
+    private static void checkReplacementSync(GameTestHelper test, MineCatalog catalog) {
+        var buffer = new RegistryFriendlyByteBuf(Unpooled.buffer(), test.getLevel().registryAccess());
+        try {
+            var sync = MineCatalog.class.getDeclaredField("sources");
+            sync.setAccessible(true);
+            MineCatalog.Sync.CODEC.encode(buffer, (MineCatalog.Sync) sync.get(catalog));
+            var client = MineCatalog.Sync.CODEC.decode(buffer);
+            test.assertValueEqual(client.quarryOutputs(), List.of(Items.DRIPSTONE_BLOCK), "JEI gets the replacement Quarry outputs");
+            test.assertTrue(client.sources().stream().anyMatch(source -> source.output() == Items.CLAY)
+                    && client.sources().stream().noneMatch(source -> source.output() == Items.COAL || source.output() == Items.FLINT),
+                    "JEI gets only the winning Mine routes");
+            test.assertValueEqual(client.plantings().size(), 2, "JEI gets only the replacement Farm and Lumberyard entries");
+        } catch (ReflectiveOperationException exception) {
+            throw new AssertionError(exception);
+        } finally {
+            buffer.release();
+        }
     }
 
     private static void assertSavedTrade(GameTestHelper test, java.util.UUID colony, long credits, Identifier product) {

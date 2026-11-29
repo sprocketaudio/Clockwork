@@ -1,5 +1,4 @@
 {
-  "machine": "clockwork_colonies:rotary_borer",
   "outputs": [
     {
       "item": "minecraft:raw_iron",

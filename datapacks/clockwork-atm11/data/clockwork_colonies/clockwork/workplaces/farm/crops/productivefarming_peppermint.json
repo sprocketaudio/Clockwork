@@ -1,0 +1,13 @@
+{
+  "input": "productivefarming:peppermint_seeds",
+  "plant": "productivefarming:peppermint",
+  "outputs": [
+    {
+      "item": "productivefarming:peppermint",
+      "weight": 4
+    },
+    {
+      "item": "productivefarming:peppermint_seeds"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "entity": "livingthings:giraffe",
+  "outputs": [
+    {
+      "item": "minecraft:leather"
+    },
+    {
+      "item": "livingthings:giraffe",
+      "weight": 2
+    }
+  ]
+}

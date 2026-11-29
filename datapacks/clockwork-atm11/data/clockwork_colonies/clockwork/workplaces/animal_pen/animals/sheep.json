@@ -1,0 +1,14 @@
+{
+  "entity": "minecraft:sheep",
+  "outputs": [
+    {
+      "item": "minecraft:white_wool",
+      "weight": 5,
+      "color_wool": true
+    },
+    {
+      "item": "minecraft:mutton",
+      "weight": 3
+    }
+  ]
+}

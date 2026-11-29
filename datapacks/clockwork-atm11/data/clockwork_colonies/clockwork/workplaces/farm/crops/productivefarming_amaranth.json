@@ -1,0 +1,13 @@
+{
+  "input": "productivefarming:amaranth_seeds",
+  "plant": "productivefarming:amaranth",
+  "outputs": [
+    {
+      "item": "productivefarming:amaranth",
+      "weight": 4
+    },
+    {
+      "item": "productivefarming:amaranth_seeds"
+    }
+  ]
+}

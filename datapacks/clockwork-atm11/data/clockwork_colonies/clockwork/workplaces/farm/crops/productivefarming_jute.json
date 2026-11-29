@@ -1,0 +1,13 @@
+{
+  "input": "productivefarming:jute_seeds",
+  "plant": "productivefarming:jute",
+  "outputs": [
+    {
+      "item": "productivefarming:jute",
+      "weight": 4
+    },
+    {
+      "item": "productivefarming:jute_seeds"
+    }
+  ]
+}

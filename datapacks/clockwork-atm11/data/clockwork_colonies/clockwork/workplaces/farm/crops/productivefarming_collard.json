@@ -1,0 +1,13 @@
+{
+  "input": "productivefarming:collard_seeds",
+  "plant": "productivefarming:collard",
+  "outputs": [
+    {
+      "item": "productivefarming:collard",
+      "weight": 4
+    },
+    {
+      "item": "productivefarming:collard_seeds"
+    }
+  ]
+}

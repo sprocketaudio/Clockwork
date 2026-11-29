@@ -1,0 +1,13 @@
+{
+  "input": "productivefarming:dill_seeds",
+  "plant": "productivefarming:dill",
+  "outputs": [
+    {
+      "item": "productivefarming:dill",
+      "weight": 4
+    },
+    {
+      "item": "productivefarming:dill_seeds"
+    }
+  ]
+}

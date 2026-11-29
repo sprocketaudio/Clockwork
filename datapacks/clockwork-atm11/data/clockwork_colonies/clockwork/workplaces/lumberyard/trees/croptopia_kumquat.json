@@ -1,0 +1,16 @@
+{
+  "input": "croptopia:kumquat_sapling",
+  "tree": {
+    "log": "minecraft:jungle_log",
+    "leaves": "minecraft:jungle_leaves"
+  },
+  "outputs": [
+    {
+      "item": "croptopia:kumquat",
+      "weight": 19
+    },
+    {
+      "item": "croptopia:kumquat_sapling"
+    }
+  ]
+}

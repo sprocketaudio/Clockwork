@@ -1,0 +1,16 @@
+{
+  "input": "productivetrees:sugar_maple_sapling",
+  "tree": {
+    "log": "productivetrees:sugar_maple_log",
+    "leaves": "productivetrees:sugar_maple_leaves"
+  },
+  "outputs": [
+    {
+      "item": "productivetrees:sugar_maple_log",
+      "weight": 4
+    },
+    {
+      "item": "productivetrees:sugar_maple_sapling"
+    }
+  ]
+}

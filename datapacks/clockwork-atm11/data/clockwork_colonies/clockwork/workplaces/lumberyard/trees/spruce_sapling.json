@@ -1,0 +1,21 @@
+{
+  "input": "minecraft:spruce_sapling",
+  "tree": {
+    "log": "minecraft:spruce_log",
+    "leaves": "minecraft:spruce_leaves"
+  },
+  "outputs": [
+    {
+      "item": "minecraft:spruce_log",
+      "weight": 80
+    },
+    {
+      "item": "minecraft:spruce_sapling",
+      "weight": 15
+    },
+    {
+      "item": "minecraft:stick",
+      "weight": 5
+    }
+  ]
+}

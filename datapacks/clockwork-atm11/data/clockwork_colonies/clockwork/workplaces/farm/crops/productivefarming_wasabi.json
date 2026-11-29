@@ -1,0 +1,13 @@
+{
+  "input": "productivefarming:wasabi_seeds",
+  "plant": "productivefarming:wasabi",
+  "outputs": [
+    {
+      "item": "productivefarming:wasabi",
+      "weight": 4
+    },
+    {
+      "item": "productivefarming:wasabi_seeds"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "input": "productivefarming:blue_borage_seeds",
+  "plant": "productivefarming:blue_borage",
+  "outputs": [
+    {
+      "item": "productivefarming:blue_borage",
+      "weight": 4
+    },
+    {
+      "item": "productivefarming:blue_borage_seeds"
+    }
+  ]
+}

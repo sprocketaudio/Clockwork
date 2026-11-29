@@ -1,0 +1,16 @@
+{
+  "input": "croptopia:lime_sapling",
+  "tree": {
+    "log": "minecraft:oak_log",
+    "leaves": "minecraft:oak_leaves"
+  },
+  "outputs": [
+    {
+      "item": "croptopia:lime",
+      "weight": 19
+    },
+    {
+      "item": "croptopia:lime_sapling"
+    }
+  ]
+}

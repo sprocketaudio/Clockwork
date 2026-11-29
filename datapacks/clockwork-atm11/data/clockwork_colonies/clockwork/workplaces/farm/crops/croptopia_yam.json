@@ -1,0 +1,9 @@
+{
+  "input": "croptopia:yam_seed",
+  "plant": "croptopia:yam_crop",
+  "outputs": [
+    {
+      "item": "croptopia:yam"
+    }
+  ]
+}

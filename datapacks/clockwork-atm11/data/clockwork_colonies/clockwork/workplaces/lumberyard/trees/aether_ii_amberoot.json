@@ -1,0 +1,16 @@
+{
+  "input": "aether_ii:amberoot_sapling",
+  "tree": {
+    "log": "aether_ii:amberoot_log",
+    "leaves": "aether_ii:amberoot_leaves"
+  },
+  "outputs": [
+    {
+      "item": "aether_ii:amberoot_log",
+      "weight": 4
+    },
+    {
+      "item": "aether_ii:amberoot_sapling"
+    }
+  ]
+}

@@ -1,7 +1,0 @@
-{
-  "machine": "minecraft:brush",
-  "outputs": [
-    {"item": "minecraft:flint"},
-    {"item": "minecraft:raw_copper", "weight": 20, "requires_tool_for": "minecraft:copper_ore"}
-  ]
-}

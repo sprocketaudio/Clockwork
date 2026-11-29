@@ -1,0 +1,13 @@
+{
+  "input": "productivefarming:butterhead_lettuce_seeds",
+  "plant": "productivefarming:butterhead_lettuce",
+  "outputs": [
+    {
+      "item": "productivefarming:butterhead_lettuce",
+      "weight": 4
+    },
+    {
+      "item": "productivefarming:butterhead_lettuce_seeds"
+    }
+  ]
+}

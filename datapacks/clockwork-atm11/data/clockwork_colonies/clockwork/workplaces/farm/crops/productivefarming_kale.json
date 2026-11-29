@@ -1,0 +1,13 @@
+{
+  "input": "productivefarming:kale_seeds",
+  "plant": "productivefarming:kale",
+  "outputs": [
+    {
+      "item": "productivefarming:kale",
+      "weight": 4
+    },
+    {
+      "item": "productivefarming:kale_seeds"
+    }
+  ]
+}

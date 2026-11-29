@@ -15,6 +15,7 @@ import org.jspecify.annotations.Nullable;
 
 public enum GuideTopic {
     START("start", 3, 2),
+    TIPS("tips", 11, 0),
     TOWN_HALL("town_hall", 3, 4, "town_hall"),
     SHRINKING("shrinking", 2, 0, "shrinking_machine", "miniature_statue"),
     GOLEMS("golems", 3, 1, "copper_tongs"),

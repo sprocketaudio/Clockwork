@@ -1,0 +1,4 @@
+{
+  "input": "minecraft:raw_gold",
+  "recipe": "minecraft:gold_ingot_from_smelting_raw_gold"
+}

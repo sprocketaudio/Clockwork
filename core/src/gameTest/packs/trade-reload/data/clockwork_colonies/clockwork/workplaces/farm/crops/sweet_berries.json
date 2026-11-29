@@ -1,0 +1,9 @@
+{
+  "input": "minecraft:sweet_berries",
+  "plant": "minecraft:sweet_berry_bush",
+  "outputs": [
+    {
+      "item": "minecraft:sweet_berries"
+    }
+  ]
+}

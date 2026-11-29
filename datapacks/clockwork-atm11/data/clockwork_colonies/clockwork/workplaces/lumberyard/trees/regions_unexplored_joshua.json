@@ -1,0 +1,16 @@
+{
+  "input": "regions_unexplored:joshua_sapling",
+  "tree": {
+    "log": "regions_unexplored:joshua_log",
+    "leaves": "regions_unexplored:joshua_leaves"
+  },
+  "outputs": [
+    {
+      "item": "regions_unexplored:joshua_log",
+      "weight": 4
+    },
+    {
+      "item": "regions_unexplored:joshua_sapling"
+    }
+  ]
+}

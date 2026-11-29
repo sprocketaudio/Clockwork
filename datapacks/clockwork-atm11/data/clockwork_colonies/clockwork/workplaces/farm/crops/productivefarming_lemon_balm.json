@@ -1,0 +1,13 @@
+{
+  "input": "productivefarming:lemon_balm_seeds",
+  "plant": "productivefarming:lemon_balm",
+  "outputs": [
+    {
+      "item": "productivefarming:lemon_balm",
+      "weight": 4
+    },
+    {
+      "item": "productivefarming:lemon_balm_seeds"
+    }
+  ]
+}

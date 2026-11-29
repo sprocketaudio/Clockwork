@@ -12,13 +12,10 @@ import java.util.Map;
 import java.util.Optional;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.FileToIdConverter;
-import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.TagKey;
 import net.minecraft.server.packs.resources.ResourceManager;
-import net.minecraft.server.packs.resources.SimpleJsonResourceReloadListener;
 import net.minecraft.server.packs.resources.SimplePreparableReloadListener;
 import net.minecraft.util.profiling.ProfilerFiller;
 import net.minecraft.world.item.Item;
@@ -40,7 +37,6 @@ public final class ForgeCatalog {
     public static final int BLAZE_SLOT = FIRST_INPUT + INPUT_SLOTS;
     public static final TagKey<Item> FUEL = TagKey.create(Registries.ITEM, ClockworkColonies.id("forge_fuel"));
     private static final ListenerKey<Loader> KEY = ListenerKey.create(ClockworkColonies.id("forge_processing"));
-    private static final FileToIdConverter FILES = FileToIdConverter.json(ClockworkColonies.WORKPLACE_DATA + "forge/processing");
 
     private ForgeCatalog() {}
 
@@ -125,8 +121,7 @@ public final class ForgeCatalog {
 
         @Override
         protected Map<Item, Rule> prepare(ResourceManager manager, ProfilerFiller profiler) {
-            Map<Identifier, Rule> definitions = new HashMap<>();
-            SimpleJsonResourceReloadListener.scanDirectory(manager, FILES, makeConditionalOps(), Rule.CODEC, definitions);
+            var definitions = WorkplaceDefinitions.load(manager, "forge/processing", makeConditionalOps(), Rule.CODEC);
             Map<Item, Rule> byInput = new HashMap<>();
             var conflicts = new HashSet<Item>();
             for (var rule : definitions.values()) {

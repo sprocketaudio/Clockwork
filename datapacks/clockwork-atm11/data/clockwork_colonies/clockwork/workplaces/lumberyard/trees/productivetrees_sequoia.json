@@ -1,0 +1,16 @@
+{
+  "input": "productivetrees:sequoia_sapling",
+  "tree": {
+    "log": "productivetrees:sequoia_log",
+    "leaves": "productivetrees:sequoia_leaves"
+  },
+  "outputs": [
+    {
+      "item": "productivetrees:sequoia_log",
+      "weight": 4
+    },
+    {
+      "item": "productivetrees:sequoia_sapling"
+    }
+  ]
+}

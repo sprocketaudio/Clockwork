@@ -1,0 +1,16 @@
+{
+  "input": "productivetrees:elm_sapling",
+  "tree": {
+    "log": "productivetrees:elm_log",
+    "leaves": "productivetrees:elm_leaves"
+  },
+  "outputs": [
+    {
+      "item": "productivetrees:elm_log",
+      "weight": 4
+    },
+    {
+      "item": "productivetrees:elm_sapling"
+    }
+  ]
+}

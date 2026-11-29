@@ -1,0 +1,13 @@
+{
+  "input": "productivefarming:onion_seeds",
+  "plant": "productivefarming:onion",
+  "outputs": [
+    {
+      "item": "productivefarming:onion",
+      "weight": 4
+    },
+    {
+      "item": "productivefarming:onion_seeds"
+    }
+  ]
+}

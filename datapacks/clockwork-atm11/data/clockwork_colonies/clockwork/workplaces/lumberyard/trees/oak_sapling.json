@@ -1,0 +1,25 @@
+{
+  "input": "minecraft:oak_sapling",
+  "tree": {
+    "log": "minecraft:oak_log",
+    "leaves": "minecraft:oak_leaves"
+  },
+  "outputs": [
+    {
+      "item": "minecraft:oak_log",
+      "weight": 80
+    },
+    {
+      "item": "minecraft:oak_sapling",
+      "weight": 10
+    },
+    {
+      "item": "minecraft:stick",
+      "weight": 5
+    },
+    {
+      "item": "minecraft:apple",
+      "weight": 5
+    }
+  ]
+}

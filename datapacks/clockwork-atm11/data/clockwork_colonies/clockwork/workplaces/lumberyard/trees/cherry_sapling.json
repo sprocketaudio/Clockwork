@@ -1,0 +1,21 @@
+{
+  "input": "minecraft:cherry_sapling",
+  "tree": {
+    "log": "minecraft:cherry_log",
+    "leaves": "minecraft:cherry_leaves"
+  },
+  "outputs": [
+    {
+      "item": "minecraft:cherry_log",
+      "weight": 80
+    },
+    {
+      "item": "minecraft:cherry_sapling",
+      "weight": 15
+    },
+    {
+      "item": "minecraft:stick",
+      "weight": 5
+    }
+  ]
+}

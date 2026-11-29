@@ -1,0 +1,16 @@
+{
+  "input": "arsmagicalegacy:witchwood_sapling",
+  "tree": {
+    "log": "arsmagicalegacy:witchwood_log",
+    "leaves": "arsmagicalegacy:witchwood_leaves"
+  },
+  "outputs": [
+    {
+      "item": "arsmagicalegacy:witchwood_log",
+      "weight": 4
+    },
+    {
+      "item": "arsmagicalegacy:witchwood_sapling"
+    }
+  ]
+}

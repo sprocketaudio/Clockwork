@@ -1,0 +1,16 @@
+{
+  "input": "croptopia:nutmeg_sapling",
+  "tree": {
+    "log": "minecraft:jungle_log",
+    "leaves": "minecraft:jungle_leaves"
+  },
+  "outputs": [
+    {
+      "item": "croptopia:nutmeg",
+      "weight": 19
+    },
+    {
+      "item": "croptopia:nutmeg_sapling"
+    }
+  ]
+}

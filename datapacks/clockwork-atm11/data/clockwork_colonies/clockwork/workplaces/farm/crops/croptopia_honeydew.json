@@ -1,0 +1,9 @@
+{
+  "input": "croptopia:honeydew_seed",
+  "plant": "croptopia:honeydew_crop",
+  "outputs": [
+    {
+      "item": "croptopia:honeydew"
+    }
+  ]
+}

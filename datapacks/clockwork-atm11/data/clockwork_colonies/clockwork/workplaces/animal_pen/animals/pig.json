@@ -1,0 +1,9 @@
+{
+  "entity": "minecraft:pig",
+  "outputs": [
+    {
+      "item": "minecraft:porkchop",
+      "weight": 1
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "input": "productivefarming:bok_choy_seeds",
+  "plant": "productivefarming:bok_choy",
+  "outputs": [
+    {
+      "item": "productivefarming:bok_choy",
+      "weight": 4
+    },
+    {
+      "item": "productivefarming:bok_choy_seeds"
+    }
+  ]
+}

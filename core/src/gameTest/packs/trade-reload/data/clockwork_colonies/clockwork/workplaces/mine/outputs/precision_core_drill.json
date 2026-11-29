@@ -1,0 +1,8 @@
+{
+  "outputs": [
+    {
+      "item": "minecraft:diamond",
+      "requires_tool_for": "minecraft:diamond_ore"
+    }
+  ]
+}

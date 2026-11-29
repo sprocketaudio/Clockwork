@@ -1,0 +1,13 @@
+{
+  "input": "productivefarming:rutabaga_seeds",
+  "plant": "productivefarming:rutabaga",
+  "outputs": [
+    {
+      "item": "productivefarming:rutabaga",
+      "weight": 4
+    },
+    {
+      "item": "productivefarming:rutabaga_seeds"
+    }
+  ]
+}

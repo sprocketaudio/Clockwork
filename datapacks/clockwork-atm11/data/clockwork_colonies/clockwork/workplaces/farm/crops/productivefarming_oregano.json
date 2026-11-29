@@ -1,0 +1,13 @@
+{
+  "input": "productivefarming:oregano_seeds",
+  "plant": "productivefarming:oregano",
+  "outputs": [
+    {
+      "item": "productivefarming:oregano",
+      "weight": 4
+    },
+    {
+      "item": "productivefarming:oregano_seeds"
+    }
+  ]
+}

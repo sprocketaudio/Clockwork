@@ -1,0 +1,13 @@
+{
+  "input": "productivefarming:broccoli_seeds",
+  "plant": "productivefarming:broccoli",
+  "outputs": [
+    {
+      "item": "productivefarming:broccoli",
+      "weight": 4
+    },
+    {
+      "item": "productivefarming:broccoli_seeds"
+    }
+  ]
+}

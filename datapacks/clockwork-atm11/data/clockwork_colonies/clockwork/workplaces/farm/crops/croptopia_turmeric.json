@@ -1,0 +1,9 @@
+{
+  "input": "croptopia:turmeric_seed",
+  "plant": "croptopia:turmeric_crop",
+  "outputs": [
+    {
+      "item": "croptopia:turmeric"
+    }
+  ]
+}

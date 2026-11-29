@@ -9,18 +9,16 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
-import java.util.SequencedMap;
+import java.util.Set;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
-import net.minecraft.resources.FileToIdConverter;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.packs.resources.ResourceManager;
-import net.minecraft.server.packs.resources.SimpleJsonResourceReloadListener;
 import net.minecraft.server.packs.resources.SimplePreparableReloadListener;
 import net.minecraft.util.profiling.ProfilerFiller;
 import net.minecraft.world.item.Item;
@@ -36,6 +34,8 @@ import org.jspecify.annotations.Nullable;
 
 public final class MineCatalog {
     private static final Identifier BASICS = ClockworkColonies.id("basic");
+    private static final Set<Identifier> MINE_GROUPS = Set.of(BASICS, ClockworkColonies.id("rotary_borer"),
+            ClockworkColonies.id("percussion_drill"), ClockworkColonies.id("precision_core_drill"));
     private static final Identifier DEFAULT_QUARRY = ClockworkColonies.id("default");
     private static final ListenerKey<Loader> KEY = ListenerKey.create(ClockworkColonies.id("mining"));
     private static final MineCatalog EMPTY = new MineCatalog(Map.of(), Map.of(), Map.of(), List.of(), ProductionBoost.Settings.DEFAULT);
@@ -74,14 +74,10 @@ public final class MineCatalog {
         this.upgrades = Map.copyOf(upgrades);
         var basic = groups.get(BASICS);
         basics = basic == null ? List.of() : basic.outputs();
-        Map<Item, SequencedMap<Item, Material>> machines = new LinkedHashMap<>();
-        groups.entrySet().stream().sorted(Map.Entry.comparingByKey()).forEach(entry ->
-                entry.getValue().machine().ifPresent(machine ->
-                        merge(machines.computeIfAbsent(machine, ignored -> new LinkedHashMap<>()), entry.getValue().outputs())));
         Map<Item, List<Material>> machineOutputs = new LinkedHashMap<>();
-        machines.forEach((machine, materials) -> {
-            if (!materials.isEmpty()) {
-                machineOutputs.put(machine, List.copyOf(materials.values()));
+        groups.forEach((id, group) -> {
+            if (!id.equals(BASICS) && !group.outputs().isEmpty()) {
+                machineOutputs.put(BuiltInRegistries.ITEM.getValue(id), List.copyOf(group.outputs()));
             }
         });
         machinery = java.util.Collections.unmodifiableMap(machineOutputs);
@@ -124,21 +120,12 @@ public final class MineCatalog {
     }
 
     List<Material> resolve(List<Item> machines) {
-        SequencedMap<Item, Material> pool = new LinkedHashMap<>();
-        merge(pool, basics);
+        Map<Item, Material> pool = new LinkedHashMap<>();
+        basics.forEach(material -> pool.put(material.item(), material));
         for (var machine : machines) {
-            merge(pool, machinery.getOrDefault(machine, List.of()));
+            machinery.getOrDefault(machine, List.of()).forEach(material -> pool.putIfAbsent(material.item(), material));
         }
         return List.copyOf(pool.values());
-    }
-
-    private static void merge(Map<Item, Material> result, List<Material> materials) {
-        for (var material : materials) {
-            result.merge(material.item(), material, (first, extra) -> new Material(first.item(),
-                    Math.max(first.weight(), extra.weight()),
-                    first.sources().isEmpty() || extra.sources().isEmpty() ? List.of()
-                            : java.util.stream.Stream.concat(first.sources().stream(), extra.sources().stream()).distinct().toList()));
-        }
     }
 
     private static boolean canHarvest(ItemStack tool, Block block) {
@@ -176,14 +163,11 @@ public final class MineCatalog {
         }
     }
 
-    private record Group(Optional<Item> machine, List<Material> outputs) {
-        private static final Codec<Group> CODEC = RecordCodecBuilder.<Group>create(instance -> instance.group(
-                BuiltInRegistries.ITEM.byNameCodec().optionalFieldOf("machine").forGetter(Group::machine),
-                Material.CODEC.listOf(0, 256).fieldOf("outputs").forGetter(Group::outputs)
-        ).apply(instance, Group::new)).validate(group -> group.machine().filter(item -> item == Items.AIR).isPresent()
-                || group.outputs().stream().map(Material::item).distinct().count() != group.outputs().size()
-                ? DataResult.error(() -> "Mining group has an air machine or duplicate output")
-                : DataResult.success(group));
+    private record Group(List<Material> outputs) {
+        private static final Codec<Group> CODEC = Material.CODEC.listOf(0, 256).fieldOf("outputs").codec()
+                .xmap(Group::new, Group::outputs)
+                .validate(group -> group.outputs().stream().map(Material::item).distinct().count() != group.outputs().size()
+                        ? DataResult.error(() -> "Mining group has a duplicate output") : DataResult.success(group));
     }
 
     private static final class Loader extends SimplePreparableReloadListener<MineCatalog> {
@@ -191,18 +175,8 @@ public final class MineCatalog {
 
         @Override
         protected MineCatalog prepare(ResourceManager manager, ProfilerFiller profiler) {
-            Map<Identifier, Group> groups = new LinkedHashMap<>();
-            SimpleJsonResourceReloadListener.scanDirectory(manager, FileToIdConverter.json(ClockworkColonies.WORKPLACE_DATA + "mine/outputs"), makeConditionalOps(), Group.CODEC, groups);
-            groups.entrySet().removeIf(entry -> {
-                if (entry.getKey().equals(BASICS) == entry.getValue().machine().isEmpty()) {
-                    return false;
-                }
-                LogUtils.getLogger().error("Skipping mining group {}. Only {} can omit its machine.", entry.getKey(), BASICS);
-                return true;
-            });
-            Map<Identifier, WorkplaceUpgrades.Thresholds> levels = new LinkedHashMap<>();
-            SimpleJsonResourceReloadListener.scanDirectory(manager, FileToIdConverter.json(ClockworkColonies.WORKPLACE_DATA + "upgrades"), makeConditionalOps(),
-                    WorkplaceUpgrades.Thresholds.CODEC, levels);
+            var groups = WorkplaceDefinitions.load(manager, "mine/outputs", makeConditionalOps(), Group.CODEC, MINE_GROUPS::contains);
+            var levels = WorkplaceDefinitions.load(manager, "upgrades", makeConditionalOps(), WorkplaceUpgrades.Thresholds.CODEC);
             Map<Identifier, Planting> plantingData = new LinkedHashMap<>();
             loadPlantings(manager, "farm/crops", FacilityKind.FARM, plantingData);
             loadPlantings(manager, "lumberyard/trees", FacilityKind.LUMBERYARD, plantingData);
@@ -215,17 +189,14 @@ public final class MineCatalog {
                 }
             });
             var quarry = loadQuarry(manager);
-            Map<Identifier, ProductionBoost.Settings> production = new LinkedHashMap<>();
-            SimpleJsonResourceReloadListener.scanDirectory(manager, FileToIdConverter.json(ClockworkColonies.WORKPLACE_DATA + "settings"),
-                    makeConditionalOps(), ProductionBoost.Settings.CODEC, production);
+            var production = WorkplaceDefinitions.load(manager, "settings", makeConditionalOps(), ProductionBoost.Settings.CODEC,
+                    ClockworkColonies.id("production")::equals);
             return new MineCatalog(groups, levels, plantings, quarry,
                     production.getOrDefault(ClockworkColonies.id("production"), ProductionBoost.Settings.DEFAULT));
         }
 
         private void loadPlantings(ResourceManager manager, String folder, FacilityKind kind, Map<Identifier, Planting> all) {
-            Map<Identifier, Planting> definitions = new LinkedHashMap<>();
-            SimpleJsonResourceReloadListener.scanDirectory(manager, FileToIdConverter.json(ClockworkColonies.WORKPLACE_DATA + folder),
-                    makeConditionalOps(), Planting.CODEC, definitions);
+            var definitions = WorkplaceDefinitions.load(manager, folder, makeConditionalOps(), Planting.CODEC);
             definitions.forEach((id, planting) -> {
                 if (planting.appearance().workplace() != kind) {
                     LogUtils.getLogger().error("Skipping planting {} in {}. Crops omit 'tree' and trees require it.", id, folder);
@@ -236,9 +207,8 @@ public final class MineCatalog {
         }
 
         private List<QuarryOutput> loadQuarry(ResourceManager manager) {
-            Map<Identifier, List<QuarryOutput>> groups = new LinkedHashMap<>();
             var groupCodec = QuarryOutput.CODEC.listOf(0, 256).fieldOf("outputs").codec();
-            SimpleJsonResourceReloadListener.scanDirectory(manager, FileToIdConverter.json(ClockworkColonies.WORKPLACE_DATA + "quarry/outputs"), makeConditionalOps(), groupCodec, groups);
+            var groups = WorkplaceDefinitions.load(manager, "quarry/outputs", makeConditionalOps(), groupCodec);
             Map<Item, QuarryOutput> outputs = new LinkedHashMap<>();
             var ordered = new ArrayList<Identifier>(groups.keySet());
             ordered.sort(java.util.Comparator.comparing((Identifier id) -> !id.equals(DEFAULT_QUARRY)).thenComparing(id -> id));

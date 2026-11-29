@@ -1,0 +1,16 @@
+{
+  "input": "twilightforest:mangrove_sapling",
+  "tree": {
+    "log": "twilightforest:mangrove_log",
+    "leaves": "twilightforest:mangrove_leaves"
+  },
+  "outputs": [
+    {
+      "item": "twilightforest:mangrove_log",
+      "weight": 4
+    },
+    {
+      "item": "twilightforest:mangrove_sapling"
+    }
+  ]
+}

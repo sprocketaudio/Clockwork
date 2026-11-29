@@ -1,0 +1,13 @@
+{
+  "input": "productivefarming:iceberg_lettuce_seeds",
+  "plant": "productivefarming:iceberg_lettuce",
+  "outputs": [
+    {
+      "item": "productivefarming:iceberg_lettuce",
+      "weight": 4
+    },
+    {
+      "item": "productivefarming:iceberg_lettuce_seeds"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "input": "productivefarming:sarsaparilla_seeds",
+  "plant": "productivefarming:sarsaparilla",
+  "outputs": [
+    {
+      "item": "productivefarming:sarsaparilla",
+      "weight": 4
+    },
+    {
+      "item": "productivefarming:sarsaparilla_seeds"
+    }
+  ]
+}

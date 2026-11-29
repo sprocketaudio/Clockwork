@@ -1,0 +1,11 @@
+{
+  "entity": "twilightforest:deer",
+  "outputs": [
+    {
+      "item": "twilightforest:raw_venison"
+    },
+    {
+      "item": "minecraft:leather"
+    }
+  ]
+}
